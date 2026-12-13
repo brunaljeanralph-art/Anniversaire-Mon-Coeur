@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7d6df">
+  <meta name="description" content="Une petite surprise préparée avec tendresse pour Patoo.">
+  <title>Pour ma Patoo ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="floating-decor decor-heart" aria-hidden="true">♡</div>
+  <div class="floating-decor decor-bow" aria-hidden="true">🎀</div>
+  <div class="floating-decor decor-bear" aria-hidden="true">🧸</div>
+  <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="topline">
+      <span class="topline-mark">♡</span>
+      <span>UNE PETITE SURPRISE POUR TOI</span>
+      <span class="topline-mark">♡</span>
+    </header>
+
+    <section class="screen active" id="screen-welcome" aria-labelledby="welcome-title">
+      <div class="welcome-card window-card">
+        <div class="window-bar">
+          <span class="window-dots"><i></i><i></i><i></i></span>
+          <span>une surprise...</span>
+          <span class="bar-heart">♡</span>
+        </div>
+        <div class="welcome-content">
+          <div class="tiny-label">19 · 12 · 2026</div>
+          <div class="script-title">You are the best part</div>
+          <h1 id="welcome-title">Pour ma <em>Patoo</em></h1>
+          <p class="intro-copy">J'ai préparé un petit quelque chose pour toi.<br>Prête à découvrir ta surprise ?</p>
+          <button class="gift-button" id="openGift" type="button" aria-label="Ouvrir le cadeau">
+            <span class="gift-bow">🎀</span>
+            <span class="gift-lid"></span>
+            <span class="gift-box"><span class="gift-ribbon"></span></span>
+          </button>
+          <button class="primary-button" id="beginButton" type="button">Ouvrir ma surprise <span>♡</span></button>
+          <p class="micro-copy">fait avec tendresse · Ralph</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-question" aria-labelledby="question-title">
+      <div class="question-window window-card">
+        <div class="window-bar">
+          <span class="window-dots"><i></i><i></i><i></i></span>
+          <span>juste une petite question</span>
+          <span class="bar-heart">♡</span>
+        </div>
+        <div class="question-art" aria-hidden="true"><span>🧸</span><span class="art-heart">♡</span><span>🌷</span></div>
+        <div class="question-symbol">!</div>
+        <h2 id="question-title">Are you interested<br>to know?</h2>
+        <p class="muted">Une petite surprise t'attend juste après...</p>
+        <div class="button-row">
+          <button class="primary-button" id="yesButton" type="button">Yes, please! ♡</button>
+          <button class="soft-button" id="noButton" type="button">No, thanks!</button>
+        </div>
+        <p class="no-feedback" id="noFeedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-calendar" aria-labelledby="calendar-title">
+      <div class="calendar-window window-card">
+        <div class="window-bar">
+          <span class="window-dots"><i></i><i></i><i></i></span>
+          <span>un jour rien qu'à toi</span>
+          <span class="bar-heart">♡</span>
+        </div>
+        <div class="calendar-decor" aria-hidden="true">🌷 <span>♡</span> 🎀</div>
+        <p class="tiny-label">UNE DATE À CÉLÉBRER</p>
+        <h2 id="calendar-title">When is your day?</h2>
+        <div class="calendar-heading">
+          <button class="calendar-arrow" id="prevMonth" type="button" aria-label="Mois précédent">‹</button>
+          <strong id="calendarMonthLabel" aria-live="polite">Décembre 2026</strong>
+          <button class="calendar-arrow" id="nextMonth" type="button" aria-label="Mois suivant">›</button>
+        </div>
+        <div class="calendar-grid" id="calendarGrid" aria-label="Calendrier"></div>
+        <p class="calendar-note" id="calendarNote" aria-live="polite">Le 19 décembre est entouré pour une raison spéciale. ♡</p>
+        <button class="primary-button" id="calendarContinue" type="button">C'est bien ce jour-là <span>♡</span></button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-song" aria-labelledby="song-title">
+      <div class="scrapbook-page song-page">
+        <div class="tape tape-left" aria-hidden="true"></div>
+        <div class="tape tape-right" aria-hidden="true"></div>
+        <div class="page-kicker">A LITTLE SOMETHING FOR YOU</div>
+        <div class="scrapbook-heading"><h2 id="song-title">Song For You</h2><span class="doodle-heart">♡</span></div>
+        <div class="song-layout">
+          <div class="song-photo photo-frame" id="mainPhotoFrame">
+            <img class="photo-image" src="assets/photo01.jpg" alt="Un souvenir de vous deux">
+            <div class="photo-placeholder"><span>♡</span><small>Notre photo</small></div>
+            <span class="photo-caption">a little memory</span>
+          </div>
+          <div class="music-card">
+            <div class="music-cover"><span>♫</span><i>♡</i></div>
+            <p class="music-overline">JUST FOR YOU</p>
+            <h3>Our little melody</h3>
+            <p class="music-description">Une chanson pour accompagner ce petit moment.</p>
+            <audio id="birthdaySong" controls preload="metadata">
+              <source src="assets/song.mp3" type="audio/mpeg">
+              Votre navigateur ne prend pas en charge la lecture audio.
+            </audio>
+            <p class="audio-hint" id="audioHint">Ajoute ta chanson dans <b>assets/song.mp3</b>.</p>
+          </div>
+        </div>
+        <div class="handwritten-note">for my favorite girl <span>♡</span></div>
+        <button class="primary-button scrapbook-button" type="button" data-next="screen-memories">Continue <span>♡</span></button>
+        <span class="sticker sticker-flower" aria-hidden="true">🌼</span>
+        <span class="sticker sticker-bow" aria-hidden="true">🎀</span>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-memories" aria-labelledby="memories-title">
+      <div class="scrapbook-page memory-page">
+        <div class="tape tape-left" aria-hidden="true"></div>
+        <div class="tape tape-right" aria-hidden="true"></div>
+        <div class="page-kicker">A FEW PIECES OF OUR STORY</div>
+        <div class="scrapbook-heading"><h2 id="memories-title">Our little memories</h2><span class="doodle-heart">♡</span></div>
+        <p class="memory-intro">Des instants, des sourires et des souvenirs qui méritent leur petite place.</p>
+        <div class="memory-board">
+          <figure class="memory-photo memory-one"><img src="assets/photo01.jpg" alt="Souvenir 1"><figcaption>un joli moment ♡</figcaption></figure>
+          <figure class="memory-photo memory-two"><img src="assets/photo02.jpg" alt="Souvenir 2"><figcaption>juste nous</figcaption></figure>
+          <figure class="memory-photo memory-three"><img src="assets/photo03.jpg" alt="Souvenir 3"><figcaption>little things</figcaption></figure>
+          <figure class="memory-photo memory-four"><img src="assets/photo04.jpg" alt="Souvenir 4"><figcaption>un sourire à garder</figcaption></figure>
+          <figure class="memory-photo memory-five"><img src="assets/photo05.jpg" alt="Souvenir 5"><figcaption>♡</figcaption></figure>
+          <figure class="memory-photo memory-six"><img src="assets/photo06.jpg" alt="Souvenir 6"><figcaption>to remember</figcaption></figure>
+        </div>
+        <p class="photo-hint">Remplace les images par vos photos dans le dossier <b>assets</b>.</p>
+        <button class="primary-button scrapbook-button" type="button" data-next="screen-secret">Continue <span>♡</span></button>
+        <span class="sticker sticker-bear" aria-hidden="true">🧸</span>
+        <span class="sticker sticker-flower" aria-hidden="true">🌷</span>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-secret" aria-labelledby="secret-title">
+      <div class="secret-page window-card">
+        <div class="window-bar">
+          <span class="window-dots"><i></i><i></i><i></i></span>
+          <span>one last little secret</span>
+          <span class="bar-heart">♡</span>
+        </div>
+        <div class="secret-stickers" aria-hidden="true"><span>🐻</span><span>♡</span><span>🐻</span></div>
+        <p class="tiny-label">I HAVE ONE LAST SECRET FOR YOU...</p>
+        <h2 id="secret-title">Scratch the heart<br>to find out ♡</h2>
+        <div class="scratch-area" id="scratchArea">
+          <div class="scratch-reveal">
+            <div class="reveal-photos">
+              <img src="assets/photo02.jpg" alt="Un souvenir">
+              <img src="assets/photo03.jpg" alt="Un autre souvenir">
+            </div>
+            <strong>Tu es précieuse, Patoo. ♡</strong>
+            <small>Un petit mot rien que pour toi.</small>
+          </div>
+          <canvas id="scratchCanvas" aria-label="Gratte le cœur pour découvrir le message"></canvas>
+        </div>
+        <p class="scratch-instruction" id="scratchInstruction">Glisse ton doigt ou ta souris sur le cœur pour révéler le secret.</p>
+        <button class="primary-button" id="secretContinue" type="button" disabled>Continue <span>♡</span></button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-letter" aria-labelledby="letter-title">
+      <div class="letter-scene">
+        <div class="letter-sparkles" aria-hidden="true">✧　♡　✧</div>
+        <button class="envelope" id="openLetter" type="button" aria-label="Ouvrir la lettre">
+          <span class="envelope-letter"><span>Une lettre pour toi</span><b>♡</b></span>
+          <span class="envelope-back"></span>
+          <span class="envelope-flap"></span>
+          <span class="envelope-front"></span>
+          <span class="wax-seal">R</span>
+        </button>
+        <p class="envelope-prompt" id="envelopePrompt">Une dernière chose… touche l'enveloppe pour ouvrir ta lettre.</p>
+        <article class="final-letter" id="finalLetter" aria-hidden="true">
+          <div class="letter-top-decoration">♡　✿　♡</div>
+          <p class="letter-label">A LITTLE LETTER FOR YOU</p>
+          <h2 id="letter-title">Dear Patoo,</h2>
+          <p>Ma Patoo, mon amour,</p>
+          <p>Ehhh… Aujourd'hui, c'est ton jour, et je ne voulais pas le laisser passer comme une date ordinaire. J'avais envie de prendre un petit moment pour toi, de faire quelque chose qui vienne vraiment de moi.</p>
+          <p>Je sais que tout n'est pas toujours exactement comme avant. On avance à notre rythme, on apprend encore à se retrouver et à retrouver cette complicité qui nous faisait tant de bien. Mais je trouve important de continuer à créer de beaux moments, sans attendre que tout soit parfait.</p>
+          <p>Je veux simplement que tu profites de cette journée, que tu te sentes aimée, appréciée et heureuse. Je te souhaite la santé, la paix du cœur, la réussite dans tes projets et mille raisons de sourire. Que Dieu veille sur toi, guide tes pas et t'accorde de belles choses.</p>
+          <p>Merci pour la place que tu occupes dans ma vie et pour les moments que nous continuons de construire. Je ne prétends pas avoir toujours les mots parfaits, mais aujourd'hui, je voulais te rappeler que tu comptes pour moi.</p>
+          <p>Continue de rayonner, ma princesse. Prends soin de toi et n'oublie jamais à quel point tu es précieuse.</p>
+          <p class="letter-wish">Joyeux anniversaire, mon Ti Doudou. Je t'embrasse fort. ❤️</p>
+          <p class="signature">Avec tendresse,<br><span>Ralph ♡</span></p>
+          <div class="letter-bottom-decoration">fait avec amour · 19.12.2026</div>
+        </article>
+        <button class="primary-button restart-button" id="restartButton" type="button">Revoir la surprise ↺</button>
+      </div>
+    </section>
+
+    <footer class="app-footer">MADE WITH ♡ BY RALPH</footer>
+  </main>
+</body>
+</html>

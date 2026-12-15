@@ -1556,13 +1556,13 @@
   });
 
 
-    /* =========================================
+  /* =========================================
      16. ANIMATED GIFT + PERSONAL VOICE
   ========================================= */
 
   const VOICE_VOLUME = 0.80;
-  const MUSIC_DUCK_VOLUME = 0.02;
-  const AUDIO_FADE_DURATION = 900;
+  const MUSIC_DUCK_VOLUME = 0.05;
+  const AUDIO_FADE_DURATION = 1000;
 
   const letterGiftReveal = byId('giftVoiceReveal');
   const letterGiftButton = byId('giftVoiceButton');
@@ -1580,20 +1580,26 @@
   let savedMusicVolume = 1;
   let musicWasPlaying = false;
 
-  let audioFadeFrame = null;
+  const audioFadeFrames = new Map();
 
 
   /* =========================================
      AUDIO FADE
   ========================================= */
 
-  function fadeAudio(audio, targetVolume, duration = AUDIO_FADE_DURATION) {
+  function fadeAudio(
+    audio,
+    targetVolume,
+    duration = AUDIO_FADE_DURATION
+  ) {
 
     if (!audio) return;
 
-    if (audioFadeFrame !== null) {
-      cancelAnimationFrame(audioFadeFrame);
-      audioFadeFrame = null;
+    const previousFrame = audioFadeFrames.get(audio);
+
+    if (previousFrame !== undefined) {
+      cancelAnimationFrame(previousFrame);
+      audioFadeFrames.delete(audio);
     }
 
     const startVolume = audio.volume;
@@ -1616,14 +1622,22 @@
       );
 
       if (progress < 1) {
-        audioFadeFrame = requestAnimationFrame(animateFade);
+
+        const frame = requestAnimationFrame(animateFade);
+
+        audioFadeFrames.set(audio, frame);
+
       } else {
+
         audio.volume = targetVolume;
-        audioFadeFrame = null;
+        audioFadeFrames.delete(audio);
+
       }
     }
 
-    audioFadeFrame = requestAnimationFrame(animateFade);
+    const frame = requestAnimationFrame(animateFade);
+
+    audioFadeFrames.set(audio, frame);
   }
 
 
@@ -1711,7 +1725,7 @@
 
         musicWasPlaying = !song.paused;
 
-        // Lower the music to 2%.
+        // Lower background music to 5%.
         if (musicWasPlaying) {
           fadeAudio(song, MUSIC_DUCK_VOLUME);
         }
@@ -1733,6 +1747,7 @@
 
         hiddenVoicePlayer.volume = savedVoiceVolume;
 
+        // Restore original music volume.
         if (song && musicWasPlaying) {
           fadeAudio(song, savedMusicVolume);
         }
@@ -1756,7 +1771,7 @@
 
     hiddenVoicePlayer.volume = savedVoiceVolume;
 
-    // Restore the music to its original volume.
+    // Gradually restore the original music volume.
     if (song && musicWasPlaying) {
       fadeAudio(song, savedMusicVolume);
     }
@@ -1798,6 +1813,7 @@
         hiddenVoicePlayer.volume = savedVoiceVolume;
       }
 
+      // Restore original music volume after an error.
       if (song && musicWasPlaying) {
         fadeAudio(song, savedMusicVolume);
       }

@@ -159,7 +159,7 @@
 
     questionTimer = window.setTimeout(() => {
       showScreen('screen-question');
-    }, 450);
+    }, 1000);
   });
 
 
@@ -1513,7 +1513,7 @@
   }
 
 
-    if (canvas) {
+  if (canvas) {
     canvas.addEventListener('pointerdown', (event) => {
       if (revealed) return;
 

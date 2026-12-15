@@ -1195,7 +1195,12 @@
   let scratchCheckPending = false;
 
 
+  /* =========================================
+     HEART SHAPE
+  ========================================= */
+
   function heartPath(ctx, width, height) {
+
     const x = width / 2;
 
     ctx.beginPath();
@@ -1242,8 +1247,20 @@
   }
 
 
+  /* =========================================
+     INITIALIZE SCRATCH CARD
+  ========================================= */
+
   function setupScratch() {
-    if (!canvas || !context) return;
+
+    if (!canvas || !context) {
+
+      if (scratchContinue) {
+        scratchContinue.disabled = false;
+      }
+
+      return;
+    }
 
     const rect = canvas.getBoundingClientRect();
 
@@ -1267,6 +1284,9 @@
       rect.height
     );
 
+
+    // Heart-shaped cover.
+
     heartPath(context, rect.width, rect.height);
 
     const gradient = context.createLinearGradient(
@@ -1286,6 +1306,9 @@
 
     context.fill();
 
+
+    // Small decorative sparkles.
+
     context.save();
 
     heartPath(context, rect.width, rect.height);
@@ -1293,6 +1316,7 @@
     context.clip();
 
     for (let i = 0; i < 55; i += 1) {
+
       context.beginPath();
 
       context.arc(
@@ -1303,12 +1327,15 @@
         Math.PI * 2
       );
 
-      context.fillStyle = 'rgba(255,255,255,0.25)';
+      context.fillStyle = 'rgba(255,255,255,0.3)';
 
       context.fill();
     }
 
     context.restore();
+
+
+    // Text on the heart.
 
     context.fillStyle = '#fff8fa';
 
@@ -1324,6 +1351,9 @@
       rect.height * 0.52
     );
 
+
+    // Create a mask to measure the scratched area.
+
     const maskCanvas = document.createElement('canvas');
 
     maskCanvas.width = canvas.width;
@@ -1332,7 +1362,10 @@
 
     const maskContext = maskCanvas.getContext('2d');
 
+    heartMask = null;
+
     if (maskContext) {
+
       maskContext.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       heartPath(
@@ -1353,6 +1386,7 @@
       ).data;
     }
 
+
     drawing = false;
 
     revealed = false;
@@ -1368,13 +1402,19 @@
     }
 
     if (scratchInstruction) {
+
       scratchInstruction.textContent =
         'Glisse ton doigt ou ta souris sur le cœur pour révéler le secret.';
     }
   }
 
 
+  /* =========================================
+     CHECK SCRATCH PROGRESS
+  ========================================= */
+
   function checkScratchProgress() {
+
     if (
       !canvas ||
       !context ||
@@ -1395,38 +1435,71 @@
 
     let total = 0;
 
-    const step = 4 * 8;
+    // Check every 4 pixels.
 
-    for (let i = 3; i < pixels.length; i += step) {
-      if (heartMask[i] > 0) {
-        total += 1;
+    for (
+      let y = 0;
+      y < canvas.height;
+      y += 4
+    ) {
 
-        if (pixels[i] < 50) {
-          cleared += 1;
+      for (
+        let x = 0;
+        x < canvas.width;
+        x += 4
+      ) {
+
+        const index =
+          (y * canvas.width + x) * 4;
+
+        // Only count pixels inside the heart.
+
+        if (heartMask[index + 3] > 0) {
+
+          total += 1;
+
+          // Transparent pixels are scratched.
+
+          if (pixels[index + 3] < 80) {
+            cleared += 1;
+          }
         }
       }
     }
 
-    if (total > 0 && cleared / total >= 0.40) {
+    // Reveal after 30% of the heart is scratched.
+
+    if (
+      total > 0 &&
+      cleared / total >= 0.30
+    ) {
       revealSecret();
     }
   }
 
 
   function requestScratchCheck() {
+
     if (scratchCheckPending || revealed) return;
 
     scratchCheckPending = true;
 
     window.requestAnimationFrame(() => {
+
       scratchCheckPending = false;
 
       checkScratchProgress();
+
     });
   }
 
 
+  /* =========================================
+     REVEAL SECRET
+  ========================================= */
+
   function revealSecret() {
+
     if (revealed || !canvas || !context) return;
 
     revealed = true;
@@ -1434,6 +1507,10 @@
     drawing = false;
 
     lastPoint = null;
+
+    // Remove the entire cover.
+
+    context.setTransform(1, 0, 0, 1, 0, 0);
 
     context.clearRect(
       0,
@@ -1444,10 +1521,15 @@
 
     canvas.style.pointerEvents = 'none';
 
+
     if (scratchInstruction) {
+
       scratchInstruction.textContent =
         'Surprise dévoilée ! Une dernière petite chose t’attend. ♡';
     }
+
+
+    // Activate the Continue button.
 
     if (scratchContinue) {
       scratchContinue.disabled = false;
@@ -1457,7 +1539,12 @@
   }
 
 
+  /* =========================================
+     ERASE THE HEART
+  ========================================= */
+
   function eraseAt(event) {
+
     if (
       !canvas ||
       !context ||
@@ -1470,8 +1557,11 @@
     const rect = canvas.getBoundingClientRect();
 
     const point = {
+
       x: event.clientX - rect.left,
+
       y: event.clientY - rect.top
+
     };
 
     context.save();
@@ -1487,13 +1577,21 @@
     context.beginPath();
 
     if (lastPoint) {
-      context.moveTo(lastPoint.x, lastPoint.y);
 
-      context.lineTo(point.x, point.y);
+      context.moveTo(
+        lastPoint.x,
+        lastPoint.y
+      );
+
+      context.lineTo(
+        point.x,
+        point.y
+      );
 
       context.stroke();
 
     } else {
+
       context.arc(
         point.x,
         point.y,
@@ -1513,8 +1611,14 @@
   }
 
 
+  /* =========================================
+     POINTER EVENTS
+  ========================================= */
+
   if (canvas) {
+
     canvas.addEventListener('pointerdown', (event) => {
+
       if (revealed) return;
 
       if (
@@ -1525,25 +1629,35 @@
       }
 
       drawing = true;
+
       lastPoint = null;
 
       try {
+
         canvas.setPointerCapture(event.pointerId);
+
       } catch (_) {
         // Pointer capture may not be available.
       }
 
       eraseAt(event);
+
     });
 
+
     canvas.addEventListener('pointermove', (event) => {
+
       if (drawing) {
         eraseAt(event);
       }
+
     });
 
+
     const stopDrawing = (event) => {
+
       drawing = false;
+
       lastPoint = null;
 
       if (
@@ -1551,17 +1665,37 @@
         canvas.hasPointerCapture &&
         canvas.hasPointerCapture(event.pointerId)
       ) {
+
         try {
+
           canvas.releasePointerCapture(event.pointerId);
+
         } catch (_) {
           // Ignore unavailable pointer capture.
         }
       }
     };
 
+
     canvas.addEventListener('pointerup', stopDrawing);
+
     canvas.addEventListener('pointercancel', stopDrawing);
+
     canvas.addEventListener('lostpointercapture', stopDrawing);
+
   }
+
+
+  /* =========================================
+     CONTINUE TO FINAL LETTER
+  ========================================= */
+
+  scratchContinue?.addEventListener('click', () => {
+
+    if (!revealed) return;
+
+    showScreen('screen-letter');
+
+  });
 
 })();

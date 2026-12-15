@@ -1690,8 +1690,8 @@
      16. ANIMATED GIFT + PERSONAL VOICE
   ========================================= */
 
-  // 40% volume pour la voix de Ralph.
-  const VOICE_VOLUME = 0.40;
+  // 80% volume pour la voix de Ralph.
+  const VOICE_VOLUME = 0.80;
 
   // La musique descend à 2% pendant la voix.
   const MUSIC_DUCK_LEVEL = 0.02;
@@ -1870,7 +1870,7 @@
 
         }
 
-        // Play Ralph's voice at 40%.
+        // Play Ralph's voice at 80%.
         hiddenVoicePlayer.currentTime = 0;
 
         hiddenVoicePlayer.volume = VOICE_VOLUME;

@@ -1691,8 +1691,6 @@
   ========================================= */
 
   const VOICE_VOLUME = 0.80;
-  const MUSIC_DUCK_LEVEL = 0.02;
-  const MUSIC_FADE_DURATION = 2500;
 
   const letterGiftReveal = byId('giftVoiceReveal');
   const letterGiftButton = byId('giftVoiceButton');
@@ -1707,9 +1705,6 @@
   let hiddenVoiceHasStarted = false;
 
   let savedVoiceVolume = 1;
-  let savedMusicVolume = 1;
-
-  let musicFadeFrame = null;
 
 
   /* =========================================
@@ -1770,7 +1765,7 @@
 
 
   /* =========================================
-     LOWER MUSIC AND PLAY RALPH'S VOICE
+     STOP BACKGROUND MUSIC AND PLAY VOICE
   ========================================= */
 
   letterGiftButton?.addEventListener(
@@ -1791,17 +1786,12 @@
 
       try {
 
+        // Stop the music from "Our little melody".
         if (song) {
-
-          // Keep the original music volume.
-          savedMusicVolume = song.volume;
-
-          // Lower music immediately to 2%.
-          song.volume = MUSIC_DUCK_LEVEL;
-
+          song.pause();
         }
 
-        // Start the voice without interrupting the music.
+        // Play Ralph's voice alone.
         hiddenVoicePlayer.currentTime = 0;
         hiddenVoicePlayer.volume = VOICE_VOLUME;
 
@@ -1814,68 +1804,15 @@
 
         hiddenVoicePlayer.volume = savedVoiceVolume;
 
-        if (song) {
-          song.volume = savedMusicVolume;
-        }
-
         console.warn(
           'Impossible de lire le message vocal.',
           error
         );
+
       }
 
     }
   );
-
-
-  /* =========================================
-     SMOOTH MUSIC VOLUME RESTORATION
-  ========================================= */
-
-  function restoreMusicVolume() {
-
-    if (!song) return;
-
-    if (musicFadeFrame !== null) {
-      cancelAnimationFrame(musicFadeFrame);
-    }
-
-    const startVolume = song.volume;
-    const targetVolume = savedMusicVolume;
-    const startTime = performance.now();
-
-    function fadeStep(currentTime) {
-
-      const elapsed = currentTime - startTime;
-
-      const progress = Math.min(
-        elapsed / MUSIC_FADE_DURATION,
-        1
-      );
-
-      // Smooth, natural volume transition.
-      const smoothProgress =
-        progress * progress * (3 - 2 * progress);
-
-      song.volume =
-        startVolume +
-        (targetVolume - startVolume) * smoothProgress;
-
-      if (progress < 1) {
-
-        musicFadeFrame =
-          requestAnimationFrame(fadeStep);
-
-      } else {
-
-        song.volume = targetVolume;
-        musicFadeFrame = null;
-
-      }
-    }
-
-    musicFadeFrame = requestAnimationFrame(fadeStep);
-  }
 
 
   /* =========================================
@@ -1887,8 +1824,8 @@
     // Restore the original voice volume.
     hiddenVoicePlayer.volume = savedVoiceVolume;
 
-    // Only now does the music return to normal.
-    restoreMusicVolume();
+    // Keep the background music stopped.
+    // It will not restart automatically.
 
     // Hide the little gift.
     letterGiftReveal?.classList.add('is-gone');
@@ -1926,10 +1863,6 @@
 
       if (hiddenVoicePlayer) {
         hiddenVoicePlayer.volume = savedVoiceVolume;
-      }
-
-      if (song) {
-        song.volume = savedMusicVolume;
       }
 
     }

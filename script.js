@@ -1703,7 +1703,6 @@
 
   let letterGiftWasRevealed = false;
   let hiddenVoiceHasStarted = false;
-
   let savedVoiceVolume = 1;
 
 
@@ -1765,7 +1764,7 @@
 
 
   /* =========================================
-     STOP BACKGROUND MUSIC AND PLAY VOICE
+     PAUSE SONG + PLAY PERSONAL VOICE
   ========================================= */
 
   letterGiftButton?.addEventListener(
@@ -1780,18 +1779,21 @@
       }
 
       hiddenVoiceHasStarted = true;
+
       letterGiftButton.disabled = true;
 
       savedVoiceVolume = hiddenVoicePlayer.volume;
 
       try {
 
-        // Stop the music from "Our little melody".
-        if (song) {
+        // Pause ONLY the song from "Our little melody".
+        // Keep its player and all its functions intact.
+        if (song && !song.paused) {
           song.pause();
         }
 
-        // Play Ralph's voice alone.
+        // Give the voice exclusive playback.
+        hiddenVoicePlayer.pause();
         hiddenVoicePlayer.currentTime = 0;
         hiddenVoicePlayer.volume = VOICE_VOLUME;
 
@@ -1800,6 +1802,7 @@
       } catch (error) {
 
         hiddenVoiceHasStarted = false;
+
         letterGiftButton.disabled = false;
 
         hiddenVoicePlayer.volume = savedVoiceVolume;
@@ -1824,10 +1827,10 @@
     // Restore the original voice volume.
     hiddenVoicePlayer.volume = savedVoiceVolume;
 
-    // Keep the background music stopped.
-    // It will not restart automatically.
+    // The song remains paused.
+    // It does not restart automatically.
 
-    // Hide the little gift.
+    // Hide the animated gift.
     letterGiftReveal?.classList.add('is-gone');
 
     window.setTimeout(() => {

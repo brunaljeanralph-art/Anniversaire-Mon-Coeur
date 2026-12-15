@@ -1556,7 +1556,7 @@
   });
 
 
-  /* =========================================
+    /* =========================================
      16. ANIMATED GIFT + PERSONAL VOICE
   ========================================= */
 
@@ -1578,7 +1578,6 @@
 
   let savedVoiceVolume = 1;
   let savedMusicVolume = 1;
-  let musicWasPlaying = false;
 
   const audioFadeFrames = new Map();
 
@@ -1699,7 +1698,7 @@
 
 
   /* =========================================
-     PLAY VOICE WITH BACKGROUND MUSIC
+     RESTART MUSIC + PLAY PERSONAL VOICE
   ========================================= */
 
   letterGiftButton?.addEventListener(
@@ -1719,17 +1718,58 @@
 
       savedVoiceVolume = hiddenVoicePlayer.volume;
 
+
+      /* -------------------------------------
+         RESTART BACKGROUND MUSIC
+      ------------------------------------- */
+
       if (song) {
 
+        // Remember the original music volume.
         savedMusicVolume = song.volume;
 
-        musicWasPlaying = !song.paused;
+        // Begin the music fade from silence.
+        song.volume = 0;
 
-        // Lower background music to 5%.
-        if (musicWasPlaying) {
+        // Restart music from the beginning.
+        try {
+          song.currentTime = 0;
+        } catch (error) {
+          console.warn(
+            'Impossible de réinitialiser la musique.',
+            error
+          );
+        }
+
+        // Play the music again.
+        try {
+
+          const musicPromise = song.play();
+
+          musicPromise?.catch((error) => {
+            console.warn(
+              'Impossible de lire la musique.',
+              error
+            );
+          });
+
+          // Gradually raise music to 5%.
           fadeAudio(song, MUSIC_DUCK_VOLUME);
+
+        } catch (error) {
+
+          console.warn(
+            'Impossible de lancer la musique.',
+            error
+          );
+
         }
       }
+
+
+      /* -------------------------------------
+         START PERSONAL VOICE
+      ------------------------------------- */
 
       try {
 
@@ -1747,8 +1787,8 @@
 
         hiddenVoicePlayer.volume = savedVoiceVolume;
 
-        // Restore original music volume.
-        if (song && musicWasPlaying) {
+        // Restore music volume if voice cannot start.
+        if (song) {
           fadeAudio(song, savedMusicVolume);
         }
 
@@ -1771,8 +1811,9 @@
 
     hiddenVoicePlayer.volume = savedVoiceVolume;
 
-    // Gradually restore the original music volume.
-    if (song && musicWasPlaying) {
+    // Music continues playing and gradually
+    // returns to its original volume.
+    if (song) {
       fadeAudio(song, savedMusicVolume);
     }
 
@@ -1813,8 +1854,8 @@
         hiddenVoicePlayer.volume = savedVoiceVolume;
       }
 
-      // Restore original music volume after an error.
-      if (song && musicWasPlaying) {
+      // Restore music volume after a voice error.
+      if (song) {
         fadeAudio(song, savedMusicVolume);
       }
 

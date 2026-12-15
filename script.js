@@ -1556,7 +1556,7 @@
   });
 
 
-    /* =========================================
+  /* =========================================
      16. ANIMATED GIFT + PERSONAL VOICE
   ========================================= */
 
@@ -1591,7 +1591,6 @@
     targetVolume,
     duration = AUDIO_FADE_DURATION
   ) {
-
     if (!audio) return;
 
     const previousFrame = audioFadeFrames.get(audio);
@@ -1606,7 +1605,6 @@
     const startTime = performance.now();
 
     function animateFade(now) {
-
       const progress = Math.min(
         (now - startTime) / duration,
         1
@@ -1621,16 +1619,12 @@
       );
 
       if (progress < 1) {
-
         const frame = requestAnimationFrame(animateFade);
 
         audioFadeFrames.set(audio, frame);
-
       } else {
-
         audio.volume = targetVolume;
         audioFadeFrames.delete(audio);
-
       }
     }
 
@@ -1645,7 +1639,6 @@
   ========================================= */
 
   function showLetterGift() {
-
     if (
       letterGiftWasRevealed ||
       hiddenVoiceHasStarted ||
@@ -1676,17 +1669,14 @@
     letterBottomMarker &&
     'IntersectionObserver' in window
   ) {
-
     const letterEndObserver = new IntersectionObserver(
       (entries) => {
-
         if (
           entries.some((entry) => entry.isIntersecting)
         ) {
           showLetterGift();
           letterEndObserver.disconnect();
         }
-
       },
       {
         threshold: 0.35
@@ -1698,7 +1688,7 @@
 
 
   /* =========================================
-     RESTART MUSIC + PLAY PERSONAL VOICE
+     PLAY VOICE WITH BACKGROUND MUSIC
   ========================================= */
 
   letterGiftButton?.addEventListener(
@@ -1718,61 +1708,46 @@
 
       savedVoiceVolume = hiddenVoicePlayer.volume;
 
-
-      /* -------------------------------------
-         RESTART BACKGROUND MUSIC
-      ------------------------------------- */
+      /* START MUSIC FROM THE BEGINNING */
 
       if (song) {
-
-        // Remember the original music volume.
         savedMusicVolume = song.volume;
 
-        // Begin the music fade from silence.
+        // Start music silently.
         song.volume = 0;
 
         // Restart music from the beginning.
         try {
           song.currentTime = 0;
-        } catch (error) {
-          console.warn(
-            'Impossible de réinitialiser la musique.',
-            error
-          );
-        }
+        } catch (_) {}
 
-        // Play the music again.
+        // Start music when the gift button is pressed.
         try {
-
           const musicPromise = song.play();
 
-          musicPromise?.catch((error) => {
-            console.warn(
-              'Impossible de lire la musique.',
-              error
-            );
-          });
-
-          // Gradually raise music to 5%.
-          fadeAudio(song, MUSIC_DUCK_VOLUME);
-
+          if (musicPromise) {
+            musicPromise.catch((error) => {
+              console.warn(
+                'Impossible de lire la musique.',
+                error
+              );
+            });
+          }
         } catch (error) {
-
           console.warn(
-            'Impossible de lancer la musique.',
+            'Impossible de démarrer la musique.',
             error
           );
-
         }
+
+        // Gradually raise music to 5%.
+        fadeAudio(song, MUSIC_DUCK_VOLUME);
       }
 
 
-      /* -------------------------------------
-         START PERSONAL VOICE
-      ------------------------------------- */
+      /* START PERSONAL VOICE */
 
       try {
-
         hiddenVoicePlayer.currentTime = 0;
 
         hiddenVoicePlayer.volume = VOICE_VOLUME;
@@ -1787,7 +1762,7 @@
 
         hiddenVoicePlayer.volume = savedVoiceVolume;
 
-        // Restore music volume if voice cannot start.
+        // Restore music volume if voice fails.
         if (song) {
           fadeAudio(song, savedMusicVolume);
         }
@@ -1796,7 +1771,6 @@
           'Impossible de lire le message vocal.',
           error
         );
-
       }
 
     }
@@ -1820,13 +1794,10 @@
     letterGiftReveal?.classList.add('is-gone');
 
     window.setTimeout(() => {
-
       if (letterGiftReveal) {
         letterGiftReveal.hidden = true;
       }
-
     }, 750);
-
   }
 
 
@@ -1844,6 +1815,8 @@
     'error',
     () => {
 
+      if (!hiddenVoiceHasStarted) return;
+
       hiddenVoiceHasStarted = false;
 
       if (letterGiftButton) {
@@ -1854,7 +1827,7 @@
         hiddenVoicePlayer.volume = savedVoiceVolume;
       }
 
-      // Restore music volume after a voice error.
+      // Restore original music volume.
       if (song) {
         fadeAudio(song, savedMusicVolume);
       }

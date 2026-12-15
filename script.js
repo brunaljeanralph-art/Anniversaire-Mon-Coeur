@@ -1853,3 +1853,156 @@
 
 
   if (
+    letterBottomMarker &&
+    'IntersectionObserver' in window
+  ) {
+
+    const letterEndObserver = new IntersectionObserver(
+      (entries) => {
+
+        if (
+          entries.some((entry) => entry.isIntersecting)
+        ) {
+
+          showLetterGift();
+
+          letterEndObserver.disconnect();
+
+        }
+
+      },
+      {
+        threshold: 0.35
+      }
+    );
+
+    letterEndObserver.observe(letterBottomMarker);
+
+  }
+
+
+  /* =========================================
+     CLICK THE GIFT TO HEAR RALPH'S VOICE
+  ========================================= */
+
+  letterGiftButton?.addEventListener(
+    'click',
+    async () => {
+
+      if (
+        !hiddenVoicePlayer ||
+        hiddenVoiceHasStarted
+      ) {
+        return;
+      }
+
+      hiddenVoiceHasStarted = true;
+
+      letterGiftButton.disabled = true;
+
+      savedMusicVolume = song ? song.volume : 1;
+
+      try {
+
+        // Keep the music playing underneath the voice.
+        if (song) {
+
+          if (song.paused) {
+
+            song.volume = savedMusicVolume;
+
+            await song.play();
+
+          }
+
+          fadeBackgroundMusic(
+            Math.min(savedMusicVolume, 0.16)
+          );
+
+        }
+
+        hiddenVoicePlayer.currentTime = 0;
+
+        await hiddenVoicePlayer.play();
+
+      } catch (error) {
+
+        hiddenVoiceHasStarted = false;
+
+        letterGiftButton.disabled = false;
+
+        if (song && !song.paused) {
+
+          fadeBackgroundMusic(savedMusicVolume);
+
+        }
+
+        console.warn(
+          'Impossible de lire le message vocal.',
+          error
+        );
+
+      }
+
+    }
+  );
+
+
+  /* =========================================
+     WHEN THE VOICE MESSAGE ENDS
+  ========================================= */
+
+  function endHiddenVoice() {
+
+    // Restore the music volume smoothly.
+    if (song && !song.paused) {
+
+      fadeBackgroundMusic(savedMusicVolume);
+
+    }
+
+    // The little gift disappears.
+    letterGiftReveal?.classList.add('is-gone');
+
+    window.setTimeout(() => {
+
+      if (letterGiftReveal) {
+
+        letterGiftReveal.hidden = true;
+
+      }
+
+    }, 750);
+
+  }
+
+
+  hiddenVoicePlayer?.addEventListener(
+    'ended',
+    endHiddenVoice
+  );
+
+
+  hiddenVoicePlayer?.addEventListener(
+    'error',
+    () => {
+
+      hiddenVoiceHasStarted = false;
+
+      if (letterGiftButton) {
+
+        letterGiftButton.disabled = false;
+
+      }
+
+      if (song && !song.paused) {
+
+        fadeBackgroundMusic(savedMusicVolume);
+
+      }
+
+    }
+  );
+
+
+})();

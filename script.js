@@ -1687,62 +1687,59 @@
 
 
   /* =========================================
-     CONTINUE TO FINAL LETTER
-  ========================================= */
+CONTINUE TO FINAL LETTER
+========================================= */
 
-  scratchContinue?.addEventListener('click', () => {
+scratchContinue?.addEventListener('click', () => {
 
-    if (!revealed) return;
+if (!revealed) return;
 
-    showScreen('screen-letter');
+showScreen('screen-letter');
 
-  });
+});
+
+/* =========================================
+15. OPEN THE FINAL LOVE LETTER
+========================================= */
+
+const openLetterButton = byId('openLetter');
+
+const finalLetter = byId('finalLetter');
+
+const envelopePrompt = byId('envelopePrompt');
+
+openLetterButton?.addEventListener('click', () => {
+
+if (!finalLetter || !openLetterButton) return;
+
+if (openLetterButton.classList.contains('open')) return;
+
+openLetterButton.classList.add('open');
+
+window.setTimeout(() => {
+
+  finalLetter.classList.add('visible');
+
+  finalLetter.setAttribute('aria-hidden', 'false');
+
+  if (envelopePrompt) {
+    envelopePrompt.textContent =
+      'Une petite lettre écrite avec tout mon cœur. ♡';
+  }
+
+  sparkle(18);
+
+  window.setTimeout(() => {
+
+    finalLetter.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'start'
+    });
+
+  }, 250);
+
+}, 850);
+
+});
 
 })();
-  /* =========================================
-     15. OPEN THE FINAL LOVE LETTER
-  ========================================= */
-
-  const openLetterButton = byId('openLetter');
-
-  const finalLetter = byId('finalLetter');
-
-  const envelopePrompt = byId('envelopePrompt');
-
-  openLetterButton?.addEventListener('click', () => {
-
-    if (!finalLetter || !openLetterButton) return;
-
-    // Prevent opening multiple times.
-    if (openLetterButton.classList.contains('open')) return;
-
-    // Open the envelope.
-    openLetterButton.classList.add('open');
-
-    // Wait for the envelope animation.
-    window.setTimeout(() => {
-
-      finalLetter.classList.add('visible');
-
-      finalLetter.setAttribute('aria-hidden', 'false');
-
-      if (envelopePrompt) {
-        envelopePrompt.textContent =
-          'Une petite lettre écrite avec tout mon cœur. ♡';
-      }
-
-      sparkle(18);
-
-      // Scroll gently toward the letter.
-      window.setTimeout(() => {
-
-        finalLetter.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-
-      }, 250);
-
-    }, 850);
-
-  });

@@ -1513,7 +1513,7 @@
   }
 
 
-  if (canvas) {
+    if (canvas) {
     canvas.addEventListener('pointerdown', (event) => {
       if (revealed) return;
 
@@ -1525,18 +1525,43 @@
       }
 
       drawing = true;
-
       lastPoint = null;
 
       try {
         canvas.setPointerCapture(event.pointerId);
       } catch (_) {
-        // Pointer capture may not be available in every browser.
+        // Pointer capture may not be available.
       }
 
       eraseAt(event);
     });
 
-
     canvas.addEventListener('pointermove', (event) => {
-      if (drawing)
+      if (drawing) {
+        eraseAt(event);
+      }
+    });
+
+    const stopDrawing = (event) => {
+      drawing = false;
+      lastPoint = null;
+
+      if (
+        event &&
+        canvas.hasPointerCapture &&
+        canvas.hasPointerCapture(event.pointerId)
+      ) {
+        try {
+          canvas.releasePointerCapture(event.pointerId);
+        } catch (_) {
+          // Ignore unavailable pointer capture.
+        }
+      }
+    };
+
+    canvas.addEventListener('pointerup', stopDrawing);
+    canvas.addEventListener('pointercancel', stopDrawing);
+    canvas.addEventListener('lostpointercapture', stopDrawing);
+  }
+
+})();

@@ -567,112 +567,103 @@
     </section>
 
 
-    <!-- =====================================
-         06. SECRET SCRATCH SCREEN
-    ====================================== -->
+ <!-- =====================================
+     06. SECRET SCRATCH SCREEN
+====================================== -->
 
-    <section
-      class="screen"
-      id="screen-secret"
-      aria-labelledby="secret-title"
+<section
+  class="screen"
+  id="screen-secret"
+  aria-labelledby="secret-title"
+>
+
+  <div class="secret-page window-card">
+
+    <div class="window-bar">
+      <span class="window-dots">
+        <i></i><i></i><i></i>
+      </span>
+
+      <span>one last little secret</span>
+
+      <span class="bar-heart">♡</span>
+    </div>
+
+    <div class="secret-stickers" aria-hidden="true">
+      <span>🐻</span>
+      <span>♡</span>
+      <span>🐻</span>
+    </div>
+
+    <p class="tiny-label">
+      I HAVE ONE LAST SECRET FOR YOU...
+    </p>
+
+    <h2 id="secret-title">
+      Scratch the heart<br>
+      to find out ♡
+    </h2>
+
+    <div
+      class="scratch-area"
+      id="scratchArea"
     >
 
-      <div class="secret-page window-card">
+      <div class="scratch-reveal">
 
-        <div class="window-bar">
+        <div class="reveal-photos">
 
-          <span class="window-dots">
-            <i></i><i></i><i></i>
-          </span>
+          <img
+            src="assets/photo02.jpg"
+            alt="Un souvenir"
+            loading="eager"
+          >
 
-          <span>one last little secret</span>
-
-          <span class="bar-heart">♡</span>
-
-        </div>
-
-
-        <div class="secret-stickers" aria-hidden="true">
-          <span>🐻</span>
-          <span>♡</span>
-          <span>🐻</span>
-        </div>
-
-
-        <p class="tiny-label">
-          I HAVE ONE LAST SECRET FOR YOU...
-        </p>
-
-
-        <h2 id="secret-title">
-          Scratch the heart<br>
-          to find out ♡
-        </h2>
-
-
-        <div
-          class="scratch-area"
-          id="scratchArea"
-        >
-
-
-          <div class="scratch-reveal">
-
-            <div class="reveal-photos">
-
-              <img
-                src="assets/photo02.jpg"
-                alt="Un souvenir"
-              >
-
-              <img
-                src="assets/photo03.jpg"
-                alt="Un autre souvenir"
-              >
-
-            </div>
-
-
-            <strong>
-              Tu es précieuse, Mi Amor. ♡
-            </strong>
-
-
-            <small>
-              Un petit mot rien que pour toi.
-            </small>
-
-          </div>
-
-
-          <canvas
-            id="scratchCanvas"
-            aria-label="Gratte le cœur pour découvrir le message"
-          ></canvas>
+          <img
+            src="assets/photo03.jpg"
+            alt="Un autre souvenir"
+            loading="eager"
+          >
 
         </div>
 
+        <strong>
+          Tu es précieuse, Mi Amor. ♡
+        </strong>
 
-        <p
-          class="scratch-instruction"
-          id="scratchInstruction"
-        >
-          Glisse ton doigt ou ta souris sur le cœur pour révéler le secret.
-        </p>
-
-
-        <button
-          class="primary-button"
-          id="secretContinue"
-          type="button"
-          disabled
-        >
-          Continue <span>♡</span>
-        </button>
+        <small>
+          Un petit mot rien que pour toi.
+        </small>
 
       </div>
 
-    </section>
+      <canvas
+        id="scratchCanvas"
+        aria-label="Gratte le cœur pour découvrir le message"
+      ></canvas>
+
+    </div>
+
+    <p
+      class="scratch-instruction"
+      id="scratchInstruction"
+      aria-live="polite"
+    >
+      Glisse ton doigt ou ta souris sur le cœur pour révéler le secret.
+    </p>
+
+    <button
+      class="primary-button"
+      id="secretContinue"
+      type="button"
+      disabled
+    >
+      Continue <span>♡</span>
+    </button>
+
+  </div>
+
+</section>
 
 
     <!-- =====================================

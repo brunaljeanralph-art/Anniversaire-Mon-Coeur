@@ -1927,7 +1927,7 @@
 
         }
 
-        // Set Ralph's voice volume to 40%.
+        // Set Ralph's voice volume to 99%.
         hiddenVoicePlayer.currentTime = 0;
 
         hiddenVoicePlayer.volume = VOICE_VOLUME;

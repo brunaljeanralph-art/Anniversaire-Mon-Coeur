@@ -1363,7 +1363,7 @@ SECRET PAGE
 }
 
 /* =========================================
-SCRATCH EFFECT
+   SCRATCH EFFECT
 ========================================= */
 
 .scratch-area {
@@ -1377,7 +1377,13 @@ SCRATCH EFFECT
 
   overflow: hidden;
 
+  isolation: isolate;
+
   background: #fff0f3;
+
+  -webkit-clip-path: path(
+    'M 140 235 C 117 213 8 151 8 80 C 8 22 86 5 140 61 C 194 5 272 22 272 80 C 272 151 163 213 140 235 Z'
+  );
 
   clip-path: path(
     'M 140 235 C 117 213 8 151 8 80 C 8 22 86 5 140 61 C 194 5 272 22 272 80 C 272 151 163 213 140 235 Z'
@@ -1397,10 +1403,15 @@ SCRATCH EFFECT
 
   color: #9b5571;
   background: #fffaf8;
+
+  pointer-events: none;
 }
 
 .reveal-photos {
   display: flex;
+  align-items: center;
+  justify-content: center;
+
   gap: 5px;
 }
 
@@ -1420,20 +1431,27 @@ SCRATCH EFFECT
 .scratch-reveal strong {
   font-family: 'Playfair Display', serif;
   font-size: 15px;
+  text-align: center;
 }
 
 .scratch-reveal small {
   font-size: 9px;
+  text-align: center;
 }
 
 .scratch-area canvas {
   position: absolute;
   inset: 0;
 
+  z-index: 2;
+
+  display: block;
+
   width: 100%;
   height: 100%;
 
   cursor: grab;
+
   touch-action: none;
 }
 
@@ -1448,47 +1466,14 @@ SCRATCH EFFECT
 
   color: #7c8d76;
   font-size: 10px;
+
+  text-align: center;
 }
 
 .secret-page .primary-button:disabled {
   opacity: .45;
   cursor: not-allowed;
   filter: grayscale(.2);
-}
-
-/* =========================================
-LETTER SCENE
-========================================= */
-
-.letter-scene {
-  position: relative;
-
-  width: min(100%, 760px);
-
-  padding: 20px 12px 50px;
-
-  text-align: center;
-}
-
-.letter-sparkles {
-  margin-bottom: 18px;
-
-  color: #a75d79;
-  font-size: 22px;
-  letter-spacing: 10px;
-
-  animation: sparkleGlow 3s ease-in-out infinite;
-}
-
-@keyframes sparkleGlow {
-  0%, 100% {
-    opacity: .7;
-  }
-
-  50% {
-    opacity: 1;
-    text-shadow: 0 0 15px rgba(255,255,255,.9);
-  }
 }
 
 /* =========================================

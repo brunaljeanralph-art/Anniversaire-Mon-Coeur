@@ -1133,6 +1133,11 @@
 
   const audioHint = byId('audioHint');
 
+  // La musique reprend automatiquement à la fin.
+  if (song) {
+    song.loop = true;
+  }
+
   song?.addEventListener('error', () => {
     if (audioHint) {
       audioHint.textContent =
@@ -1687,308 +1692,164 @@
 
 
   /* =========================================
-CONTINUE TO FINAL LETTER
-========================================= */
+     CONTINUE TO FINAL LETTER
+  ========================================= */
 
-scratchContinue?.addEventListener('click', () => {
+  scratchContinue?.addEventListener('click', () => {
 
-if (!revealed) return;
+    if (!revealed) return;
 
-showScreen('screen-letter');
-
-});
-
-/* =========================================
-15. OPEN THE FINAL LOVE LETTER
-========================================= */
-
-const openLetterButton = byId('openLetter');
-
-const finalLetter = byId('finalLetter');
-
-const envelopePrompt = byId('envelopePrompt');
-
-openLetterButton?.addEventListener('click', () => {
-
-if (!finalLetter || !openLetterButton) return;
-
-if (openLetterButton.classList.contains('open')) return;
-
-openLetterButton.classList.add('open');
-
-window.setTimeout(() => {
-
-  finalLetter.classList.add('visible');
-
-  finalLetter.setAttribute('aria-hidden', 'false');
-
-  if (envelopePrompt) {
-    envelopePrompt.textContent =
-      'Une petite lettre écrite avec tout mon cœur. ♡';
-  }
-
-  sparkle(18);
-
-  window.setTimeout(() => {
-
-    finalLetter.scrollIntoView({
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
-      block: 'start'
-    });
-
-  }, 250);
-
-}, 850);
-
-});
-
-})();
-
-/* =========================================
-   16. ANIMATED GIFT + PERSONAL VOICE
-========================================= */
-
-const letterGiftReveal = byId('giftVoiceReveal');
-const letterGiftButton = byId('giftVoiceButton');
-const letterGiftImage = byId('giftVoiceImage');
-const hiddenVoicePlayer = byId('voicePlayer');
-
-const letterBottomMarker = finalLetter?.querySelector(
-  '.letter-bottom-decoration'
-);
-
-let letterGiftWasRevealed = false;
-let hiddenVoiceHasStarted = false;
-
-let savedMusicVolume = 1;
-let musicFadeAnimation = null;
-
-
-/* =========================================
-   MUSIC VOLUME TRANSITION
-========================================= */
-
-function fadeBackgroundMusic(targetVolume, duration = 800) {
-
-  if (!song) return;
-
-  if (musicFadeAnimation !== null) {
-    cancelAnimationFrame(musicFadeAnimation);
-  }
-
-  const initialVolume = song.volume;
-  const initialTime = performance.now();
-
-  function updateVolume(now) {
-
-    const progress = Math.min(
-      (now - initialTime) / duration,
-      1
-    );
-
-    song.volume =
-      initialVolume +
-      (targetVolume - initialVolume) * progress;
-
-    if (progress < 1) {
-
-      musicFadeAnimation =
-        requestAnimationFrame(updateVolume);
-
-    } else {
-
-      musicFadeAnimation = null;
-
-    }
-  }
-
-  musicFadeAnimation =
-    requestAnimationFrame(updateVolume);
-}
-
-
-/* =========================================
-   SHOW THE GIFT AT THE END OF THE LETTER
-========================================= */
-
-function showLetterGift() {
-
-  if (
-    letterGiftWasRevealed ||
-    hiddenVoiceHasStarted ||
-    !letterGiftReveal
-  ) {
-    return;
-  }
-
-  letterGiftWasRevealed = true;
-
-  letterGiftReveal.hidden = false;
-
-  if (
-    letterGiftImage &&
-    !letterGiftImage.getAttribute('src')
-  ) {
-    letterGiftImage.src =
-      letterGiftImage.dataset.src;
-  }
-
-  requestAnimationFrame(() => {
-
-    letterGiftReveal.classList.add('is-visible');
+    showScreen('screen-letter');
 
   });
-}
 
 
-if (
-  letterBottomMarker &&
-  'IntersectionObserver' in window
-) {
+  /* =========================================
+     15. OPEN THE FINAL LOVE LETTER
+  ========================================= */
 
-  const letterEndObserver = new IntersectionObserver(
-    (entries) => {
+  const openLetterButton = byId('openLetter');
 
-      if (
-        entries.some((entry) => entry.isIntersecting)
-      ) {
+  const finalLetter = byId('finalLetter');
 
-        showLetterGift();
+  const envelopePrompt = byId('envelopePrompt');
 
-        letterEndObserver.disconnect();
+  openLetterButton?.addEventListener('click', () => {
 
+    if (!finalLetter || !openLetterButton) return;
+
+    if (openLetterButton.classList.contains('open')) return;
+
+    openLetterButton.classList.add('open');
+
+    window.setTimeout(() => {
+
+      finalLetter.classList.add('visible');
+
+      finalLetter.setAttribute('aria-hidden', 'false');
+
+      if (envelopePrompt) {
+        envelopePrompt.textContent =
+          'Une petite lettre écrite avec tout mon cœur. ♡';
       }
 
-    },
-    {
-      threshold: 0.35
-    }
+      sparkle(18);
+
+      window.setTimeout(() => {
+
+        finalLetter.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'start'
+        });
+
+      }, 250);
+
+    }, 850);
+
+  });
+
+
+  /* =========================================
+     16. ANIMATED GIFT + PERSONAL VOICE
+  ========================================= */
+
+  const letterGiftReveal = byId('giftVoiceReveal');
+
+  const letterGiftButton = byId('giftVoiceButton');
+
+  const letterGiftImage = byId('giftVoiceImage');
+
+  const hiddenVoicePlayer = byId('voicePlayer');
+
+  const letterBottomMarker = finalLetter?.querySelector(
+    '.letter-bottom-decoration'
   );
 
-  letterEndObserver.observe(letterBottomMarker);
+  let letterGiftWasRevealed = false;
 
-}
+  let hiddenVoiceHasStarted = false;
+
+  let savedMusicVolume = 1;
+
+  let musicFadeAnimation = null;
 
 
-/* =========================================
-   CLICK THE GIFT TO HEAR RALPH'S VOICE
-========================================= */
+  /* =========================================
+     MUSIC VOLUME TRANSITION
+  ========================================= */
 
-letterGiftButton?.addEventListener(
-  'click',
-  async () => {
+  function fadeBackgroundMusic(targetVolume, duration = 800) {
+
+    if (!song) return;
+
+    if (musicFadeAnimation !== null) {
+      cancelAnimationFrame(musicFadeAnimation);
+    }
+
+    const initialVolume = song.volume;
+
+    const initialTime = performance.now();
+
+    function updateVolume(now) {
+
+      const progress = Math.min(
+        (now - initialTime) / duration,
+        1
+      );
+
+      song.volume =
+        initialVolume +
+        (targetVolume - initialVolume) * progress;
+
+      if (progress < 1) {
+
+        musicFadeAnimation =
+          requestAnimationFrame(updateVolume);
+
+      } else {
+
+        musicFadeAnimation = null;
+
+      }
+    }
+
+    musicFadeAnimation =
+      requestAnimationFrame(updateVolume);
+  }
+
+
+  /* =========================================
+     SHOW THE GIFT AT THE END OF THE LETTER
+  ========================================= */
+
+  function showLetterGift() {
 
     if (
-      !hiddenVoicePlayer ||
-      hiddenVoiceHasStarted
+      letterGiftWasRevealed ||
+      hiddenVoiceHasStarted ||
+      !letterGiftReveal
     ) {
       return;
     }
 
-    hiddenVoiceHasStarted = true;
+    letterGiftWasRevealed = true;
 
-    letterGiftButton.disabled = true;
+    letterGiftReveal.hidden = false;
 
-    savedMusicVolume = song ? song.volume : 1;
-
-    try {
-
-      // Keep the music playing underneath the voice.
-      if (song) {
-
-        if (song.paused) {
-
-          song.volume = savedMusicVolume;
-
-          await song.play();
-
-        }
-
-        fadeBackgroundMusic(
-          Math.min(savedMusicVolume, 0.16)
-        );
-
-      }
-
-      hiddenVoicePlayer.currentTime = 0;
-
-      await hiddenVoicePlayer.play();
-
-    } catch (error) {
-
-      hiddenVoiceHasStarted = false;
-
-      letterGiftButton.disabled = false;
-
-      if (song && !song.paused) {
-
-        fadeBackgroundMusic(savedMusicVolume);
-
-      }
-
-      console.warn(
-        'Impossible de lire le message vocal.',
-        error
-      );
-
+    if (
+      letterGiftImage &&
+      !letterGiftImage.getAttribute('src')
+    ) {
+      letterGiftImage.src =
+        letterGiftImage.dataset.src;
     }
 
-  }
-);
+    requestAnimationFrame(() => {
 
+      letterGiftReveal.classList.add('is-visible');
 
-/* =========================================
-   WHEN THE VOICE MESSAGE ENDS
-========================================= */
-
-function endHiddenVoice() {
-
-  // Restore the music volume smoothly.
-  if (song && !song.paused) {
-
-    fadeBackgroundMusic(savedMusicVolume);
-
+    });
   }
 
-  // The little gift disappears.
-  letterGiftReveal?.classList.add('is-gone');
 
-  window.setTimeout(() => {
-
-    if (letterGiftReveal) {
-
-      letterGiftReveal.hidden = true;
-
-    }
-
-  }, 750);
-
-}
-
-
-hiddenVoicePlayer?.addEventListener(
-  'ended',
-  endHiddenVoice
-);
-
-
-hiddenVoicePlayer?.addEventListener(
-  'error',
-  () => {
-
-    hiddenVoiceHasStarted = false;
-
-    if (letterGiftButton) {
-
-      letterGiftButton.disabled = false;
-
-    }
-
-    if (song && !song.paused) {
-
-      fadeBackgroundMusic(savedMusicVolume);
-
-    }
-
-  }
-);
+  if (

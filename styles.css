@@ -7,7 +7,6 @@
   --paper: #fffaf8;
   --green: #b5c5a7;
   --shadow: 0 18px 55px rgba(126, 61, 83, 0.16);
-
   --soft-shadow: 0 8px 25px rgba(126, 61, 83, 0.10);
   --card-shadow: 0 12px 32px rgba(126, 61, 83, 0.13);
   --glow: 0 0 25px rgba(245, 191, 208, 0.35);
@@ -15,7 +14,7 @@
 }
 
 /* =========================================
-   BASE
+BASE
 ========================================= */
 
 * {
@@ -84,8 +83,12 @@ img {
   max-width: 100%;
 }
 
+button:disabled {
+  cursor: not-allowed;
+}
+
 /* =========================================
-   AMBIENT DECORATIONS
+AMBIENT DECORATIONS
 ========================================= */
 
 .ambient {
@@ -114,7 +117,7 @@ img {
 }
 
 /* =========================================
-   MAIN LAYOUT
+MAIN LAYOUT
 ========================================= */
 
 .app-shell {
@@ -161,7 +164,7 @@ img {
 }
 
 /* =========================================
-   SCREEN TRANSITIONS
+SCREEN TRANSITIONS
 ========================================= */
 
 .screen {
@@ -215,7 +218,7 @@ img {
 }
 
 /* =========================================
-   WINDOW CARDS
+WINDOW CARDS
 ========================================= */
 
 .window-card {
@@ -282,7 +285,7 @@ img {
 }
 
 /* =========================================
-   WELCOME SCREEN
+WELCOME SCREEN
 ========================================= */
 
 .welcome-content {
@@ -332,7 +335,7 @@ img {
 }
 
 /* =========================================
-   GIFT ANIMATION
+GIFT ANIMATION
 ========================================= */
 
 .gift-button {
@@ -455,7 +458,7 @@ img {
 }
 
 /* =========================================
-   BUTTONS
+BUTTONS
 ========================================= */
 
 .primary-button,
@@ -523,7 +526,7 @@ img {
 }
 
 /* =========================================
-   QUESTION SCREEN
+QUESTION SCREEN
 ========================================= */
 
 .question-window {
@@ -604,7 +607,7 @@ img {
 }
 
 /* =========================================
-   CALENDAR
+CALENDAR
 ========================================= */
 
 .calendar-window {
@@ -732,7 +735,7 @@ img {
 }
 
 /* =========================================
-   SCRAPBOOK PAGE
+SCRAPBOOK PAGE
 ========================================= */
 
 .scrapbook-page {
@@ -831,7 +834,7 @@ img {
 }
 
 /* =========================================
-   SONG PAGE
+SONG PAGE
 ========================================= */
 
 .song-layout {
@@ -1037,7 +1040,7 @@ img {
 }
 
 /* =========================================
-   MEMORIES - 9 PHOTOS
+MEMORIES - 87 PHOTOS
 ========================================= */
 
 .memory-page {
@@ -1147,6 +1150,10 @@ img {
   transform: scale(1.025);
 }
 
+.memory-photo:hover figcaption {
+  text-shadow: 0 0 5px rgba(255,255,255,.7);
+}
+
 .memory-photo figcaption {
   position: absolute;
 
@@ -1163,6 +1170,8 @@ img {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+
+  transition: text-shadow .3s ease;
 }
 
 /* Ti wotasyon diferan pou style album */
@@ -1226,6 +1235,79 @@ img {
   }
 }
 
+/* =========================================
+GALLERY NAVIGATION - NEW
+========================================= */
+
+.gallery-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+
+  width: min(100%, 680px);
+  margin: 10px auto 25px;
+}
+
+.gallery-arrow {
+  display: grid;
+
+  width: 40px;
+  height: 40px;
+
+  place-items: center;
+
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 50%;
+
+  color: #fff;
+
+  background: linear-gradient(135deg, #ba6685, #994d6c);
+
+  font-family: Georgia, serif;
+  font-size: 25px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 15px rgba(148,68,98,.19),
+    inset 0 1px 0 rgba(255,255,255,.2);
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    opacity .25s ease;
+}
+
+.gallery-arrow:hover:not(:disabled) {
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(148,68,98,.25);
+}
+
+.gallery-arrow:active:not(:disabled) {
+  transform: scale(.94);
+}
+
+.gallery-arrow:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.gallery-page-info {
+  min-width: 75px;
+
+  color: #9b5870;
+
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 600;
+
+  text-align: center;
+  letter-spacing: 1px;
+}
+
 .photo-hint {
   margin: 0 0 19px;
 
@@ -1235,7 +1317,7 @@ img {
 }
 
 /* =========================================
-   SECRET PAGE
+SECRET PAGE
 ========================================= */
 
 .secret-page {
@@ -1281,7 +1363,7 @@ img {
 }
 
 /* =========================================
-   SCRATCH EFFECT
+SCRATCH EFFECT
 ========================================= */
 
 .scratch-area {
@@ -1375,10 +1457,12 @@ img {
 }
 
 /* =========================================
-   LETTER SCENE
+LETTER SCENE
 ========================================= */
 
 .letter-scene {
+  position: relative;
+
   width: min(100%, 760px);
 
   padding: 20px 12px 50px;
@@ -1408,7 +1492,7 @@ img {
 }
 
 /* =========================================
-   ENVELOPE
+ENVELOPE
 ========================================= */
 
 .envelope {
@@ -1558,7 +1642,7 @@ img {
 }
 
 /* =========================================
-   FINAL LETTER
+FINAL LETTER
 ========================================= */
 
 .final-letter {
@@ -1672,6 +1756,151 @@ img {
   font-size: 9px;
 }
 
+/* =========================================
+VOICE PLAYER - NEW
+========================================= */
+
+.voice-player {
+  position: relative;
+
+  width: min(100%, 480px);
+
+  margin: 28px auto 20px;
+  padding: 19px 20px;
+
+  border: 1px solid #edc9d4;
+  border-radius: 13px;
+
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,245,248,.96));
+
+  box-shadow:
+    0 8px 24px rgba(126,61,83,.10),
+    inset 0 1px 0 rgba(255,255,255,.9);
+
+  text-align: center;
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+.voice-player:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--card-shadow);
+}
+
+.audio-overline {
+  margin: 0 0 10px;
+
+  color: #a25a76;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.voice-player audio,
+#voicePlayer {
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+  height: 42px;
+
+  margin: 0 auto;
+}
+
+.voice-player .audio-hint,
+#voiceHint {
+  margin: 9px 0 0;
+
+  color: #a88191;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================================
+HIDDEN SECRET - NEW
+========================================= */
+
+#secretTrigger {
+  position: absolute;
+
+  top: 10px;
+  right: 10px;
+
+  display: grid;
+
+  width: 38px;
+  height: 38px;
+
+  place-items: center;
+
+  border: 0;
+  border-radius: 50%;
+
+  color: #bd7790;
+  background: rgba(255,255,255,.65);
+
+  font-size: 22px;
+
+  opacity: 0;
+  visibility: hidden;
+
+  cursor: pointer;
+
+  box-shadow: 0 3px 12px rgba(126,61,83,.10);
+
+  transition:
+    opacity 1s ease-in-out,
+    transform .3s ease,
+    background .3s ease,
+    visibility 1s;
+}
+
+#secretTrigger.visible {
+  opacity: 1;
+  visibility: visible;
+
+  animation: heartPulse 2s ease-in-out infinite;
+}
+
+#secretTrigger:hover {
+  transform: scale(1.15);
+  background: #fff;
+}
+
+/* Mesaj ki parèt apre dekouvèt sekrè a */
+
+#secretMessage {
+  display: none;
+
+  width: min(100%, 480px);
+
+  margin: 20px auto;
+  padding: 20px;
+
+  border: 1px solid #edc9d4;
+  border-radius: 12px;
+
+  color: #85536a;
+  background: linear-gradient(145deg, #fffaf8, #ffeaf0);
+
+  box-shadow: var(--soft-shadow);
+
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  line-height: 1.8;
+
+  text-align: center;
+}
+
+#secretMessage.visible {
+  display: block;
+  animation: letterRise .7s ease both;
+}
+
 .restart-button {
   display: none;
   margin: 20px auto 0;
@@ -1682,7 +1911,7 @@ img {
 }
 
 /* =========================================
-   FLOATING DECORATIONS
+FLOATING DECORATIONS
 ========================================= */
 
 .floating-decor {
@@ -1743,7 +1972,7 @@ img {
 }
 
 /* =========================================
-   FLOATING SPARKLES
+FLOATING SPARKLES
 ========================================= */
 
 .sparkle-layer {
@@ -1775,7 +2004,7 @@ img {
 }
 
 /* =========================================
-   TABLET & MOBILE
+TABLET
 ========================================= */
 
 @media (max-width: 850px) {
@@ -1792,7 +2021,7 @@ img {
 }
 
 /* =========================================
-   MOBILE
+MOBILE
 ========================================= */
 
 @media (max-width: 650px) {
@@ -1803,9 +2032,7 @@ img {
 
   .topline {
     gap: 10px;
-
     padding-bottom: 4px;
-
     font-size: 8px;
     letter-spacing: 2px;
   }
@@ -1832,16 +2059,13 @@ img {
 
   .scrapbook-page {
     min-height: unset;
-
     padding: 30px 15px 25px;
-
     border-width: 6px;
   }
 
   .song-layout {
     grid-template-columns: 1fr;
     gap: 17px;
-
     max-width: 330px;
   }
 
@@ -1863,7 +2087,7 @@ img {
     transform: none;
   }
 
-  /* GALRI 9 FOTO YO */
+  /* GALRI 3 x 3 */
 
   .memory-page {
     min-height: unset;
@@ -1931,6 +2155,23 @@ img {
     transform: rotate(-1deg);
   }
 
+  /* GALRI NAVIGASYON */
+
+  .gallery-nav {
+    gap: 18px;
+    margin: 8px auto 22px;
+  }
+
+  .gallery-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 21px;
+  }
+
+  .gallery-page-info {
+    font-size: 12px;
+  }
+
   .sticker {
     font-size: 27px;
   }
@@ -1959,10 +2200,36 @@ img {
     padding-top: 20px;
   }
 
+  /* VWA SO MOBIL */
+
+  .voice-player {
+    width: 100%;
+    padding: 16px 13px;
+    margin: 23px auto 18px;
+  }
+
+  .voice-player audio,
+  #voicePlayer {
+    height: 40px;
+  }
+
+  #secretTrigger {
+    top: 5px;
+    right: 5px;
+    width: 34px;
+    height: 34px;
+    font-size: 20px;
+  }
+
+  #secretMessage {
+    padding: 17px 13px;
+    font-size: 13px;
+  }
+
 }
 
 /* =========================================
-   SMALL PHONES
+SMALL PHONES
 ========================================= */
 
 @media (max-width: 390px) {
@@ -2005,10 +2272,19 @@ img {
     padding: 23px 17px;
   }
 
+  .gallery-nav {
+    gap: 14px;
+  }
+
+  .gallery-arrow {
+    width: 32px;
+    height: 32px;
+  }
+
 }
 
 /* =========================================
-   VERY SMALL PHONES
+VERY SMALL PHONES
 ========================================= */
 
 @media (max-width: 340px) {
@@ -2040,10 +2316,18 @@ img {
     font-size: 11px;
   }
 
+  .gallery-nav {
+    gap: 10px;
+  }
+
+  .gallery-page-info {
+    font-size: 11px;
+  }
+
 }
 
 /* =========================================
-   ACCESSIBILITY
+ACCESSIBILITY
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {

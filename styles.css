@@ -2327,3 +2327,262 @@ ACCESSIBILITY
   }
 
 }
+/* =========================================
+   DISCREET ANIMATED GIFT
+========================================= */
+
+.gift-voice-reveal {
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 132px;
+
+  margin: -20px auto 12px;
+
+  opacity: 0;
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transform: translateY(35px);
+
+}
+
+.gift-voice-reveal[hidden] {
+  display: none;
+}
+
+
+.gift-voice-reveal.is-visible {
+
+  opacity: 1;
+  visibility: visible;
+
+  pointer-events: auto;
+
+  animation:
+    giftRiseIn 1.25s cubic-bezier(.2,.75,.25,1) both;
+
+}
+
+
+.gift-voice-button {
+
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 142px;
+  min-height: 132px;
+
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+
+  animation:
+    giftHover 2.5s ease-in-out infinite;
+
+}
+
+
+.gift-voice-button img {
+
+  display: block;
+
+  width: 138px;
+  max-width: 42vw;
+
+  height: auto;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(0 7px 9px rgba(116,64,82,.18));
+
+  user-select: none;
+  pointer-events: none;
+
+}
+
+
+.gift-voice-button::after {
+
+  content: '✧';
+
+  position: absolute;
+
+  top: 13px;
+  right: 1px;
+
+  color: #c87994;
+
+  font-size: 21px;
+
+  animation:
+    giftSparkle 1.3s ease-in-out infinite;
+
+}
+
+
+.gift-voice-button:focus-visible {
+
+  outline: 2px solid #b86b86;
+
+  outline-offset: 5px;
+
+  border-radius: 18px;
+
+}
+
+
+.gift-voice-button:disabled {
+  cursor: default;
+}
+
+
+.gift-voice-reveal.is-gone {
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transition:
+    opacity .7s ease,
+    visibility .7s ease;
+
+}
+
+
+/* GIFT RISE */
+
+@keyframes giftRiseIn {
+
+  0% {
+
+    opacity: 0;
+
+    transform:
+      translateY(115px) scale(.82);
+
+  }
+
+  72% {
+
+    opacity: 1;
+
+    transform:
+      translateY(-13px) scale(1.03);
+
+  }
+
+  100% {
+
+    opacity: 1;
+
+    transform:
+      translateY(-4px) scale(1);
+
+  }
+
+}
+
+
+/* GENTLE FLOATING */
+
+@keyframes giftHover {
+
+  0%, 100% {
+
+    transform:
+      translateY(0) rotate(-1deg);
+
+  }
+
+  50% {
+
+    transform:
+      translateY(-7px) rotate(1deg);
+
+  }
+
+}
+
+
+/* SMALL SPARKLE */
+
+@keyframes giftSparkle {
+
+  0%, 100% {
+
+    opacity: .45;
+
+    transform:
+      scale(.8) rotate(0);
+
+  }
+
+  50% {
+
+    opacity: 1;
+
+    transform:
+      scale(1.2) rotate(25deg);
+
+  }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+  .gift-voice-reveal {
+
+    min-height: 112px;
+
+    margin-top: -13px;
+
+  }
+
+  .gift-voice-button {
+
+    width: 120px;
+
+    min-height: 112px;
+
+  }
+
+  .gift-voice-button img {
+
+    width: 118px;
+
+  }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .gift-voice-reveal.is-visible,
+  .gift-voice-button,
+  .gift-voice-button::after {
+
+    animation: none !important;
+
+  }
+
+}

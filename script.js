@@ -1556,11 +1556,13 @@
   });
 
 
-  /* =========================================
+    /* =========================================
      16. ANIMATED GIFT + PERSONAL VOICE
   ========================================= */
 
   const VOICE_VOLUME = 0.80;
+  const MUSIC_DUCK_VOLUME = 0.02;
+  const AUDIO_FADE_DURATION = 900;
 
   const letterGiftReveal = byId('giftVoiceReveal');
   const letterGiftButton = byId('giftVoiceButton');
@@ -1573,7 +1575,56 @@
 
   let letterGiftWasRevealed = false;
   let hiddenVoiceHasStarted = false;
+
   let savedVoiceVolume = 1;
+  let savedMusicVolume = 1;
+  let musicWasPlaying = false;
+
+  let audioFadeFrame = null;
+
+
+  /* =========================================
+     AUDIO FADE
+  ========================================= */
+
+  function fadeAudio(audio, targetVolume, duration = AUDIO_FADE_DURATION) {
+
+    if (!audio) return;
+
+    if (audioFadeFrame !== null) {
+      cancelAnimationFrame(audioFadeFrame);
+      audioFadeFrame = null;
+    }
+
+    const startVolume = audio.volume;
+    const difference = targetVolume - startVolume;
+    const startTime = performance.now();
+
+    function animateFade(now) {
+
+      const progress = Math.min(
+        (now - startTime) / duration,
+        1
+      );
+
+      audio.volume = Math.max(
+        0,
+        Math.min(
+          1,
+          startVolume + difference * progress
+        )
+      );
+
+      if (progress < 1) {
+        audioFadeFrame = requestAnimationFrame(animateFade);
+      } else {
+        audio.volume = targetVolume;
+        audioFadeFrame = null;
+      }
+    }
+
+    audioFadeFrame = requestAnimationFrame(animateFade);
+  }
 
 
   /* =========================================
@@ -1581,6 +1632,7 @@
   ========================================= */
 
   function showLetterGift() {
+
     if (
       letterGiftWasRevealed ||
       hiddenVoiceHasStarted ||
@@ -1611,14 +1663,17 @@
     letterBottomMarker &&
     'IntersectionObserver' in window
   ) {
+
     const letterEndObserver = new IntersectionObserver(
       (entries) => {
+
         if (
           entries.some((entry) => entry.isIntersecting)
         ) {
           showLetterGift();
           letterEndObserver.disconnect();
         }
+
       },
       {
         threshold: 0.35
@@ -1630,12 +1685,13 @@
 
 
   /* =========================================
-     PAUSE SONG + PLAY PERSONAL VOICE
+     PLAY VOICE WITH BACKGROUND MUSIC
   ========================================= */
 
   letterGiftButton?.addEventListener(
     'click',
     async () => {
+
       if (
         !hiddenVoicePlayer ||
         hiddenVoiceHasStarted
@@ -1649,32 +1705,45 @@
 
       savedVoiceVolume = hiddenVoicePlayer.volume;
 
-      try {
-        // Pause only the song in "Our little melody".
-        // The music player remains available.
-        if (song && !song.paused) {
-          song.pause();
-        }
+      if (song) {
 
-        // Prepare the personal voice.
-        hiddenVoicePlayer.pause();
+        savedMusicVolume = song.volume;
+
+        musicWasPlaying = !song.paused;
+
+        // Lower the music to 2%.
+        if (musicWasPlaying) {
+          fadeAudio(song, MUSIC_DUCK_VOLUME);
+        }
+      }
+
+      try {
+
         hiddenVoicePlayer.currentTime = 0;
+
         hiddenVoicePlayer.volume = VOICE_VOLUME;
 
         await hiddenVoicePlayer.play();
 
       } catch (error) {
+
         hiddenVoiceHasStarted = false;
 
         letterGiftButton.disabled = false;
 
         hiddenVoicePlayer.volume = savedVoiceVolume;
 
+        if (song && musicWasPlaying) {
+          fadeAudio(song, savedMusicVolume);
+        }
+
         console.warn(
           'Impossible de lire le message vocal.',
           error
         );
+
       }
+
     }
   );
 
@@ -1684,18 +1753,24 @@
   ========================================= */
 
   function endHiddenVoice() {
+
     hiddenVoicePlayer.volume = savedVoiceVolume;
 
-    // The song remains paused.
-    // It will not restart automatically.
+    // Restore the music to its original volume.
+    if (song && musicWasPlaying) {
+      fadeAudio(song, savedMusicVolume);
+    }
 
     letterGiftReveal?.classList.add('is-gone');
 
     window.setTimeout(() => {
+
       if (letterGiftReveal) {
         letterGiftReveal.hidden = true;
       }
+
     }, 750);
+
   }
 
 
@@ -1712,6 +1787,7 @@
   hiddenVoicePlayer?.addEventListener(
     'error',
     () => {
+
       hiddenVoiceHasStarted = false;
 
       if (letterGiftButton) {
@@ -1721,15 +1797,10 @@
       if (hiddenVoicePlayer) {
         hiddenVoicePlayer.volume = savedVoiceVolume;
       }
+
+      if (song && musicWasPlaying) {
+        fadeAudio(song, savedMusicVolume);
+      }
+
     }
   );
-
-
-  /* =========================================
-     17. INITIALIZATION
-  ========================================= */
-
-  // Make sure the first screen is active.
-  showScreen('screen-welcome');
-
-})();

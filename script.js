@@ -1620,7 +1620,6 @@
 
       if (progress < 1) {
         const frame = requestAnimationFrame(animateFade);
-
         audioFadeFrames.set(audio, frame);
       } else {
         audio.volume = targetVolume;
@@ -1629,7 +1628,6 @@
     }
 
     const frame = requestAnimationFrame(animateFade);
-
     audioFadeFrames.set(audio, frame);
   }
 
@@ -1648,15 +1646,13 @@
     }
 
     letterGiftWasRevealed = true;
-
     letterGiftReveal.hidden = false;
 
     if (
       letterGiftImage &&
       !letterGiftImage.getAttribute('src')
     ) {
-      letterGiftImage.src =
-        letterGiftImage.dataset.src;
+      letterGiftImage.src = letterGiftImage.dataset.src;
     }
 
     requestAnimationFrame(() => {
@@ -1671,9 +1667,7 @@
   ) {
     const letterEndObserver = new IntersectionObserver(
       (entries) => {
-        if (
-          entries.some((entry) => entry.isIntersecting)
-        ) {
+        if (entries.some((entry) => entry.isIntersecting)) {
           showLetterGift();
           letterEndObserver.disconnect();
         }
@@ -1691,90 +1685,58 @@
      PLAY VOICE WITH BACKGROUND MUSIC
   ========================================= */
 
-  letterGiftButton?.addEventListener(
-    'click',
-    async () => {
+  letterGiftButton?.addEventListener('click', async () => {
 
-      if (
-        !hiddenVoicePlayer ||
-        hiddenVoiceHasStarted
-      ) {
-        return;
-      }
+    if (
+      !hiddenVoicePlayer ||
+      hiddenVoiceHasStarted
+    ) {
+      return;
+    }
 
-      hiddenVoiceHasStarted = true;
+    hiddenVoiceHasStarted = true;
+    letterGiftButton.disabled = true;
 
-      letterGiftButton.disabled = true;
+    savedVoiceVolume = hiddenVoicePlayer.volume;
 
-      savedVoiceVolume = hiddenVoicePlayer.volume;
+    if (song) {
+      savedMusicVolume = song.volume;
 
-      /* START MUSIC FROM THE BEGINNING */
-
-      if (song) {
-        savedMusicVolume = song.volume;
-
-        // Start music silently.
-        song.volume = 0;
-
-        // Restart music from the beginning.
-        try {
-          song.currentTime = 0;
-        } catch (_) {}
-
-        // Start music when the gift button is pressed.
-        try {
-          const musicPromise = song.play();
-
-          if (musicPromise) {
-            musicPromise.catch((error) => {
-              console.warn(
-                'Impossible de lire la musique.',
-                error
-              );
-            });
-          }
-        } catch (error) {
-          console.warn(
-            'Impossible de démarrer la musique.',
-            error
-          );
-        }
-
-        // Gradually raise music to 5%.
-        fadeAudio(song, MUSIC_DUCK_VOLUME);
-      }
-
-
-      /* START PERSONAL VOICE */
+      song.volume = 0;
 
       try {
-        hiddenVoicePlayer.currentTime = 0;
+        song.currentTime = 0;
+      } catch (_) {}
 
-        hiddenVoicePlayer.volume = VOICE_VOLUME;
-
-        await hiddenVoicePlayer.play();
-
+      try {
+        await song.play();
+        fadeAudio(song, MUSIC_DUCK_VOLUME);
       } catch (error) {
+        console.warn('Impossible de démarrer la musique.', error);
+      }
+    }
 
-        hiddenVoiceHasStarted = false;
+    try {
+      hiddenVoicePlayer.currentTime = 0;
+      hiddenVoicePlayer.volume = VOICE_VOLUME;
 
-        letterGiftButton.disabled = false;
+      await hiddenVoicePlayer.play();
 
-        hiddenVoicePlayer.volume = savedVoiceVolume;
+    } catch (error) {
 
-        // Restore music volume if voice fails.
-        if (song) {
-          fadeAudio(song, savedMusicVolume);
-        }
+      hiddenVoiceHasStarted = false;
+      letterGiftButton.disabled = false;
 
-        console.warn(
-          'Impossible de lire le message vocal.',
-          error
-        );
+      hiddenVoicePlayer.volume = savedVoiceVolume;
+
+      if (song) {
+        fadeAudio(song, savedMusicVolume);
       }
 
+      console.warn('Impossible de lire le message vocal.', error);
     }
-  );
+
+  });
 
 
   /* =========================================
@@ -1785,8 +1747,6 @@
 
     hiddenVoicePlayer.volume = savedVoiceVolume;
 
-    // Music continues playing and gradually
-    // returns to its original volume.
     if (song) {
       fadeAudio(song, savedMusicVolume);
     }
@@ -1811,26 +1771,25 @@
      HANDLE VOICE PLAYBACK ERRORS
   ========================================= */
 
-  hiddenVoicePlayer?.addEventListener(
-    'error',
-    () => {
+  hiddenVoicePlayer?.addEventListener('error', () => {
 
-      if (!hiddenVoiceHasStarted) return;
+    if (!hiddenVoiceHasStarted) return;
 
-      hiddenVoiceHasStarted = false;
+    hiddenVoiceHasStarted = false;
 
-      if (letterGiftButton) {
-        letterGiftButton.disabled = false;
-      }
-
-      if (hiddenVoicePlayer) {
-        hiddenVoicePlayer.volume = savedVoiceVolume;
-      }
-
-      // Restore original music volume.
-      if (song) {
-        fadeAudio(song, savedMusicVolume);
-      }
-
+    if (letterGiftButton) {
+      letterGiftButton.disabled = false;
     }
-  );
+
+    if (hiddenVoicePlayer) {
+      hiddenVoicePlayer.volume = savedVoiceVolume;
+    }
+
+    if (song) {
+      fadeAudio(song, savedMusicVolume);
+    }
+
+  });
+
+
+})();

@@ -1690,18 +1690,13 @@
      16. ANIMATED GIFT + PERSONAL VOICE
   ========================================= */
 
-  // 80% volume pour la voix de Ralph.
   const VOICE_VOLUME = 0.80;
-
-  // La musique descend à 2% pendant la voix.
   const MUSIC_DUCK_LEVEL = 0.02;
+  const MUSIC_FADE_DURATION = 2500;
 
   const letterGiftReveal = byId('giftVoiceReveal');
-
   const letterGiftButton = byId('giftVoiceButton');
-
   const letterGiftImage = byId('giftVoiceImage');
-
   const hiddenVoicePlayer = byId('voicePlayer');
 
   const letterBottomMarker = finalLetter?.querySelector(
@@ -1709,58 +1704,12 @@
   );
 
   let letterGiftWasRevealed = false;
-
   let hiddenVoiceHasStarted = false;
 
+  let savedVoiceVolume = 1;
   let savedMusicVolume = 1;
 
-  let savedVoiceVolume = 1;
-
-  let musicFadeAnimation = null;
-
-
-  /* =========================================
-     MUSIC VOLUME TRANSITION
-  ========================================= */
-
-  function fadeBackgroundMusic(targetVolume, duration = 1200) {
-
-    if (!song) return;
-
-    if (musicFadeAnimation !== null) {
-      cancelAnimationFrame(musicFadeAnimation);
-    }
-
-    const initialVolume = song.volume;
-
-    const initialTime = performance.now();
-
-    function updateVolume(now) {
-
-      const progress = Math.min(
-        (now - initialTime) / duration,
-        1
-      );
-
-      song.volume =
-        initialVolume +
-        (targetVolume - initialVolume) * progress;
-
-      if (progress < 1) {
-
-        musicFadeAnimation =
-          requestAnimationFrame(updateVolume);
-
-      } else {
-
-        musicFadeAnimation = null;
-
-      }
-    }
-
-    musicFadeAnimation =
-      requestAnimationFrame(updateVolume);
-  }
+  let musicFadeFrame = null;
 
 
   /* =========================================
@@ -1790,9 +1739,7 @@
     }
 
     requestAnimationFrame(() => {
-
       letterGiftReveal.classList.add('is-visible');
-
     });
   }
 
@@ -1808,11 +1755,8 @@
         if (
           entries.some((entry) => entry.isIntersecting)
         ) {
-
           showLetterGift();
-
           letterEndObserver.disconnect();
-
         }
 
       },
@@ -1822,12 +1766,11 @@
     );
 
     letterEndObserver.observe(letterBottomMarker);
-
   }
 
 
   /* =========================================
-     CLICK THE GIFT TO HEAR RALPH'S VOICE
+     LOWER MUSIC AND PLAY RALPH'S VOICE
   ========================================= */
 
   letterGiftButton?.addEventListener(
@@ -1842,37 +1785,24 @@
       }
 
       hiddenVoiceHasStarted = true;
-
       letterGiftButton.disabled = true;
-
-      savedMusicVolume = song ? song.volume : 1;
 
       savedVoiceVolume = hiddenVoicePlayer.volume;
 
       try {
 
-        // Start the music if it is not already playing.
         if (song) {
 
-          if (song.paused) {
+          // Keep the original music volume.
+          savedMusicVolume = song.volume;
 
-            song.volume = savedMusicVolume;
-
-            await song.play();
-
-          }
-
-          // Reduce background music to 2%.
-          fadeBackgroundMusic(
-            savedMusicVolume * MUSIC_DUCK_LEVEL,
-            1200
-          );
+          // Lower music immediately to 2%.
+          song.volume = MUSIC_DUCK_LEVEL;
 
         }
 
-        // Play Ralph's voice at 80%.
+        // Start the voice without interrupting the music.
         hiddenVoicePlayer.currentTime = 0;
-
         hiddenVoicePlayer.volume = VOICE_VOLUME;
 
         await hiddenVoicePlayer.play();
@@ -1880,26 +1810,72 @@
       } catch (error) {
 
         hiddenVoiceHasStarted = false;
-
         letterGiftButton.disabled = false;
 
         hiddenVoicePlayer.volume = savedVoiceVolume;
 
-        if (song && !song.paused) {
-
-          fadeBackgroundMusic(savedMusicVolume, 1500);
-
+        if (song) {
+          song.volume = savedMusicVolume;
         }
 
         console.warn(
           'Impossible de lire le message vocal.',
           error
         );
-
       }
 
     }
   );
+
+
+  /* =========================================
+     SMOOTH MUSIC VOLUME RESTORATION
+  ========================================= */
+
+  function restoreMusicVolume() {
+
+    if (!song) return;
+
+    if (musicFadeFrame !== null) {
+      cancelAnimationFrame(musicFadeFrame);
+    }
+
+    const startVolume = song.volume;
+    const targetVolume = savedMusicVolume;
+    const startTime = performance.now();
+
+    function fadeStep(currentTime) {
+
+      const elapsed = currentTime - startTime;
+
+      const progress = Math.min(
+        elapsed / MUSIC_FADE_DURATION,
+        1
+      );
+
+      // Smooth, natural volume transition.
+      const smoothProgress =
+        progress * progress * (3 - 2 * progress);
+
+      song.volume =
+        startVolume +
+        (targetVolume - startVolume) * smoothProgress;
+
+      if (progress < 1) {
+
+        musicFadeFrame =
+          requestAnimationFrame(fadeStep);
+
+      } else {
+
+        song.volume = targetVolume;
+        musicFadeFrame = null;
+
+      }
+    }
+
+    musicFadeFrame = requestAnimationFrame(fadeStep);
+  }
 
 
   /* =========================================
@@ -1909,28 +1885,18 @@
   function endHiddenVoice() {
 
     // Restore the original voice volume.
-    if (hiddenVoicePlayer) {
+    hiddenVoicePlayer.volume = savedVoiceVolume;
 
-      hiddenVoicePlayer.volume = savedVoiceVolume;
+    // Only now does the music return to normal.
+    restoreMusicVolume();
 
-    }
-
-    // Restore the original music volume smoothly.
-    if (song && !song.paused) {
-
-      fadeBackgroundMusic(savedMusicVolume, 1500);
-
-    }
-
-    // The little gift disappears.
+    // Hide the little gift.
     letterGiftReveal?.classList.add('is-gone');
 
     window.setTimeout(() => {
 
       if (letterGiftReveal) {
-
         letterGiftReveal.hidden = true;
-
       }
 
     }, 750);
@@ -1944,6 +1910,10 @@
   );
 
 
+  /* =========================================
+     HANDLE VOICE PLAYBACK ERRORS
+  ========================================= */
+
   hiddenVoicePlayer?.addEventListener(
     'error',
     () => {
@@ -1951,25 +1921,16 @@
       hiddenVoiceHasStarted = false;
 
       if (letterGiftButton) {
-
         letterGiftButton.disabled = false;
-
       }
 
       if (hiddenVoicePlayer) {
-
         hiddenVoicePlayer.volume = savedVoiceVolume;
-
       }
 
-      if (song && !song.paused) {
-
-        fadeBackgroundMusic(savedMusicVolume, 1500);
-
+      if (song) {
+        song.volume = savedMusicVolume;
       }
 
     }
   );
-
-
-})();

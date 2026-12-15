@@ -806,65 +806,41 @@
         </article>
 
 
+<!-- =================================
+     DISCREET GIFT + HIDDEN VOICE
+================================= -->
 
-        <!-- =================================
-             PERSONAL VOICE MESSAGE
-        ================================== -->
+<div
+  class="gift-voice-reveal"
+  id="giftVoiceReveal"
+  hidden
+>
+  <button
+    class="gift-voice-button"
+    id="giftVoiceButton"
+    type="button"
+    aria-label="Ouvrir le petit cadeau"
+  >
+    <img
+      id="giftVoiceImage"
+      data-src="assets/patoo-gift-rise.gif"
+      alt=""
+      draggable="false"
+    >
+  </button>
+</div>
 
-        <div
-          class="voice-card"
-          id="voiceCard"
-        >
-
-          <div
-            class="voice-decoration"
-            aria-hidden="true"
-          >
-            ♡
-          </div>
-
-
-          <p class="voice-overline">
-            A LITTLE MESSAGE FROM ME
-          </p>
-
-
-          <h3>
-            Quelques mots, avec ma voix…
-          </h3>
-
-
-          <p class="voice-description">
-            Parce que certains mots méritent aussi d'être entendus.
-          </p>
-
-
-          <audio
-            id="voicePlayer"
-            controls
-            preload="metadata"
-            aria-label="Message vocal personnel de Ralph"
-          >
-
-            <source
-              src="assets/voice.mp3"
-              type="audio/mpeg"
-            >
-
-            Votre navigateur ne prend pas en charge la lecture audio.
-
-          </audio>
-
-
-          <p
-            class="voice-hint"
-            id="voiceHint"
-            aria-live="polite"
-          >
-            Un petit message rien que pour toi. ♡
-          </p>
-
-        </div>
+<audio
+  id="voicePlayer"
+  preload="none"
+  aria-label="Message vocal personnel de Ralph"
+  hidden
+>
+  <source
+    src="assets/voice.mp3"
+    type="audio/mpeg"
+  >
+</audio>
 
 
 

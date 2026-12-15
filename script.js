@@ -1753,7 +1753,7 @@
      16. ANIMATED GIFT + PERSONAL VOICE
   ========================================= */
 
-  const VOICE_VOLUME = 0.40;
+  const VOICE_VOLUME = 90;
 
   const letterGiftReveal = byId('giftVoiceReveal');
 

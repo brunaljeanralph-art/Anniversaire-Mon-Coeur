@@ -7,7 +7,9 @@
 
   const byId = (id) => document.getElementById(id);
 
-  const screens = Array.from(document.querySelectorAll('.screen'));
+  const screens = Array.from(
+    document.querySelectorAll('.screen')
+  );
 
   const sparkleLayer = byId('sparkleLayer');
 
@@ -18,6 +20,14 @@
     day: 19,
     month: 11,
     year: 2026
+  };
+
+  const GALLERY = {
+    total: 87,
+    perPage: 9,
+    currentPage: 0,
+    folder: 'assets/',
+    extension: '.jpg'
   };
 
   let currentScreen = 'screen-welcome';
@@ -98,6 +108,7 @@
     }
 
     if (id === 'screen-memories') {
+      renderGallery();
       animateMemoryPhotos();
     }
   }
@@ -118,9 +129,11 @@
   ========================================= */
 
   const giftButton = byId('openGift');
+
   const beginButton = byId('beginButton');
 
   let giftOpened = false;
+
   let questionTimer = null;
 
   function openGift() {
@@ -222,8 +235,6 @@
 
     calendarGrid.replaceChildren();
 
-    // Weekdays.
-
     weekdayNames.forEach((day) => {
       const cell = document.createElement('div');
 
@@ -236,8 +247,6 @@
       calendarGrid.appendChild(cell);
     });
 
-    // Empty days.
-
     for (let i = 0; i < firstDay; i += 1) {
       const empty = document.createElement('div');
 
@@ -247,8 +256,6 @@
 
       calendarGrid.appendChild(empty);
     }
-
-    // Actual dates.
 
     for (let day = 1; day <= daysInMonth; day += 1) {
       const cell = document.createElement('div');
@@ -282,8 +289,6 @@
 
       calendarGrid.appendChild(cell);
     }
-
-    // Birthday message.
 
     if (calendarNote) {
       calendarNote.textContent =
@@ -418,33 +423,175 @@
 
 
   /* =========================================
-     9. MEMORY PHOTOS
+     9. MEMORY GALLERY - 87 PHOTOS
   ========================================= */
 
-  const memoryImages = Array.from(
-    document.querySelectorAll('.memory-photo img')
+  const memoryBoard = byId('memoryBoard');
+
+  const galleryPrev = byId('galleryPrev');
+
+  const galleryNext = byId('galleryNext');
+
+  const galleryPageInfo = byId('galleryPageInfo');
+
+  const totalGalleryPages = Math.ceil(
+    GALLERY.total / GALLERY.perPage
   );
 
-  memoryImages.forEach((img, index) => {
+
+  function getPhotoPath(number) {
+    return `${GALLERY.folder}photo${String(number).padStart(2, '0')}${GALLERY.extension}`;
+  }
+
+
+  function getGalleryItems() {
+    return Array.from(
+      { length: GALLERY.total },
+      (_, index) => {
+        const number = index + 1;
+
+        return {
+          src: getPhotoPath(number),
+          alt: `Souvenir ${number}`,
+          caption: `Un joli souvenir ♡`
+        };
+      }
+    );
+  }
+
+
+  const allGalleryItems = getGalleryItems();
+
+
+  function createMemoryFigure(number, index) {
+    const figure = document.createElement('figure');
+
+    figure.className =
+      `memory-photo memory-${[
+        'one',
+        'two',
+        'three',
+        'four',
+        'five',
+        'six',
+        'seven',
+        'eight',
+        'nine'
+      ][index % 9]}`;
+
+    const img = document.createElement('img');
+
+    img.src = getPhotoPath(number);
+
+    img.alt = `Souvenir ${number}`;
+
     img.loading = 'lazy';
 
     img.decoding = 'async';
 
-    img.addEventListener('error', () => {
-      img.src = makePlaceholder(`Photo ${index + 1}`);
+    img.dataset.photoNumber = String(number);
 
-      img.alt =
-        `Emplacement décoratif pour la photo ${index + 1}`;
+    img.addEventListener('error', () => {
+      img.src = makePlaceholder(`Photo ${number}`);
+
+      img.alt = `Emplacement décoratif pour la photo ${number}`;
+
+      figure.classList.add('photo-unavailable');
     }, { once: true });
 
-    if (img.complete && img.naturalWidth === 0) {
-      img.dispatchEvent(new Event('error'));
+    const caption = document.createElement('figcaption');
+
+    caption.textContent = 'Un joli souvenir ♡';
+
+    figure.appendChild(img);
+
+    figure.appendChild(caption);
+
+    img.addEventListener('click', () => {
+      openLightbox(allGalleryItems, number - 1);
+    });
+
+    return figure;
+  }
+
+
+  function renderGallery() {
+    if (!memoryBoard) return;
+
+    const start = GALLERY.currentPage * GALLERY.perPage;
+
+    const end = Math.min(
+      start + GALLERY.perPage,
+      GALLERY.total
+    );
+
+    memoryBoard.replaceChildren();
+
+    for (let index = start; index < end; index += 1) {
+      const photoNumber = index + 1;
+
+      const figure = createMemoryFigure(
+        photoNumber,
+        index - start
+      );
+
+      memoryBoard.appendChild(figure);
     }
+
+    if (galleryPageInfo) {
+      galleryPageInfo.textContent =
+        `${GALLERY.currentPage + 1} / ${totalGalleryPages}`;
+    }
+
+    if (galleryPrev) {
+      galleryPrev.disabled = GALLERY.currentPage === 0;
+
+      galleryPrev.setAttribute(
+        'aria-label',
+        'Page précédente'
+      );
+    }
+
+    if (galleryNext) {
+      galleryNext.disabled =
+        GALLERY.currentPage >= totalGalleryPages - 1;
+
+      galleryNext.setAttribute(
+        'aria-label',
+        'Page suivante'
+      );
+    }
+
+    animateMemoryPhotos();
+  }
+
+
+  galleryPrev?.addEventListener('click', () => {
+    if (GALLERY.currentPage <= 0) return;
+
+    GALLERY.currentPage -= 1;
+
+    renderGallery();
+
+    sparkle(5);
+  });
+
+
+  galleryNext?.addEventListener('click', () => {
+    if (GALLERY.currentPage >= totalGalleryPages - 1) return;
+
+    GALLERY.currentPage += 1;
+
+    renderGallery();
+
+    sparkle(5);
   });
 
 
   function animateMemoryPhotos() {
-    const photos = document.querySelectorAll('.memory-photo');
+    if (!memoryBoard) return;
+
+    const photos = memoryBoard.querySelectorAll('.memory-photo');
 
     photos.forEach((photo, index) => {
       if (!prefersReducedMotion) {
@@ -452,6 +599,11 @@
       }
     });
   }
+
+
+  // Prepare the first gallery page.
+
+  renderGallery();
 
 
   /* =========================================
@@ -793,7 +945,10 @@
 
     lightboxItems = items;
 
-    lightboxIndex = index;
+    lightboxIndex = Math.max(
+      0,
+      Math.min(index, items.length - 1)
+    );
 
     previousFocus = document.activeElement;
 
@@ -937,28 +1092,10 @@
   }
 
 
-  // Main gallery: 9 memories.
+  // Main gallery: all 87 memories.
 
-  const galleryFigures = Array.from(
-    document.querySelectorAll('.memory-board .memory-photo')
-  );
-
-  const galleryItems = collectGalleryItems(
-    galleryFigures.map((figure) => {
-      return figure.querySelector('img');
-    }).filter(Boolean)
-  );
-
-
-  galleryFigures.forEach((figure, index) => {
-    const img = figure.querySelector('img');
-
-    if (!img) return;
-
-    img.addEventListener('click', () => {
-      openLightbox(galleryItems, index);
-    });
-  });
+  // Every image opens the complete gallery,
+  // not only the nine photos on the current page.
 
 
   // Main song photo.
@@ -1130,11 +1267,7 @@
       rect.height
     );
 
-    // Heart shape.
-
     heartPath(context, rect.width, rect.height);
-
-    // Romantic gradient.
 
     const gradient = context.createLinearGradient(
       0,
@@ -1152,8 +1285,6 @@
     context.fillStyle = gradient;
 
     context.fill();
-
-    // Small decorative sparkles.
 
     context.save();
 
@@ -1179,8 +1310,6 @@
 
     context.restore();
 
-    // Message on heart.
-
     context.fillStyle = '#fff8fa';
 
     context.font = '700 15px DM Sans, sans-serif';
@@ -1194,8 +1323,6 @@
       rect.width / 2,
       rect.height * 0.52
     );
-
-    // Invisible heart mask for accurate progress.
 
     const maskCanvas = document.createElement('canvas');
 
@@ -1234,6 +1361,8 @@
 
     scratchCheckPending = false;
 
+    canvas.style.pointerEvents = 'auto';
+
     if (scratchContinue) {
       scratchContinue.disabled = true;
     }
@@ -1244,8 +1373,6 @@
     }
   }
 
-
-  // Check the percentage of scratched pixels.
 
   function checkScratchProgress() {
     if (
@@ -1267,8 +1394,6 @@
     let cleared = 0;
 
     let total = 0;
-
-    // Sampling keeps the calculation lightweight.
 
     const step = 4 * 8;
 
@@ -1301,8 +1426,6 @@
   }
 
 
-  // Reveal the hidden message.
-
   function revealSecret() {
     if (revealed || !canvas || !context) return;
 
@@ -1333,8 +1456,6 @@
     sparkle(22);
   }
 
-
-  // Smooth drawing with continuous strokes.
 
   function eraseAt(event) {
     if (
@@ -1418,194 +1539,4 @@
 
 
     canvas.addEventListener('pointermove', (event) => {
-      if (drawing) {
-        eraseAt(event);
-      }
-    });
-
-
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(
-      (eventName) => {
-        canvas.addEventListener(eventName, () => {
-          drawing = false;
-
-          lastPoint = null;
-
-          requestScratchCheck();
-        });
-      }
-    );
-  }
-
-
-  scratchContinue?.addEventListener('click', () => {
-    if (!revealed) return;
-
-    sparkle(12);
-
-    showScreen('screen-letter');
-  });
-
-
-  /* =========================================
-     15. FINAL LETTER & ENVELOPE
-  ========================================= */
-
-  const envelope = byId('openLetter');
-
-  const finalLetter = byId('finalLetter');
-
-  const restartButton = byId('restartButton');
-
-  const envelopePrompt = byId('envelopePrompt');
-
-  let letterOpened = false;
-
-  let letterTimer = null;
-
-
-  envelope?.addEventListener('click', () => {
-    if (letterOpened) return;
-
-    letterOpened = true;
-
-    envelope.classList.add('open');
-
-    sparkle(12);
-
-    if (envelopePrompt) {
-      envelopePrompt.textContent =
-        'Une lettre écrite spécialement pour toi…';
-    }
-
-    if (letterTimer) {
-      window.clearTimeout(letterTimer);
-    }
-
-    letterTimer = window.setTimeout(() => {
-      finalLetter?.classList.add('visible');
-
-      finalLetter?.setAttribute(
-        'aria-hidden',
-        'false'
-      );
-
-      restartButton?.classList.add('visible');
-
-      sparkle(22);
-
-    }, 850);
-  });
-
-
-  /* =========================================
-     16. RESTART THE EXPERIENCE
-  ========================================= */
-
-  restartButton?.addEventListener('click', () => {
-    if (letterTimer) {
-      window.clearTimeout(letterTimer);
-
-      letterTimer = null;
-    }
-
-    // Reset envelope.
-
-    envelope?.classList.remove('open');
-
-    letterOpened = false;
-
-    // Hide letter.
-
-    finalLetter?.classList.remove('visible');
-
-    finalLetter?.setAttribute(
-      'aria-hidden',
-      'true'
-    );
-
-    // Hide restart button.
-
-    restartButton.classList.remove('visible');
-
-    // Reset envelope message.
-
-    if (envelopePrompt) {
-      envelopePrompt.textContent =
-        'Une dernière chose… touche l’enveloppe pour ouvrir ta lettre.';
-    }
-
-    // Reset gift.
-
-    giftButton?.classList.remove('open');
-
-    giftOpened = false;
-
-    // Reset audio position without autoplay.
-
-    if (song) {
-      song.pause();
-
-      try {
-        song.currentTime = 0;
-      } catch (_) {
-        // Metadata may not be available yet.
-      }
-    }
-
-    // Reset scratch card.
-
-    if (canvas) {
-      canvas.style.pointerEvents = 'auto';
-    }
-
-    drawing = false;
-
-    revealed = false;
-
-    heartMask = null;
-
-    lastPoint = null;
-
-    sparkle(16);
-
-    showScreen('screen-welcome');
-  });
-
-
-  /* =========================================
-     17. KEYBOARD ACCESSIBILITY
-  ========================================= */
-
-  document.addEventListener('keydown', (event) => {
-    if (lightbox.classList.contains('is-open')) {
-      return;
-    }
-
-    if (event.key === 'Escape') {
-      if (currentScreen === 'screen-memories') {
-        // Leave the gallery screen unchanged.
-      }
-    }
-  });
-
-
-  /* =========================================
-     18. INITIALIZATION
-  ========================================= */
-
-  // Prepare the photo gallery.
-
-  animateMemoryPhotos();
-
-  // Ensure the welcome screen is the initial screen.
-
-  const initialScreen = screens.find((screen) => {
-    return screen.classList.contains('active');
-  });
-
-  if (initialScreen) {
-    currentScreen = initialScreen.id;
-  }
-
-})();
+      if (drawing)

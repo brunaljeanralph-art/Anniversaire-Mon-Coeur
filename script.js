@@ -1749,9 +1749,11 @@
   });
 
 
-  /* =========================================
+    /* =========================================
      16. ANIMATED GIFT + PERSONAL VOICE
   ========================================= */
+
+  const VOICE_VOLUME = 0.40;
 
   const letterGiftReveal = byId('giftVoiceReveal');
 
@@ -1770,6 +1772,8 @@
   let hiddenVoiceHasStarted = false;
 
   let savedMusicVolume = 1;
+
+  let savedVoiceVolume = 1;
 
   let musicFadeAnimation = null;
 
@@ -1902,9 +1906,11 @@
 
       savedMusicVolume = song ? song.volume : 1;
 
+      savedVoiceVolume = hiddenVoicePlayer.volume;
+
       try {
 
-        // Keep the music playing underneath the voice.
+        // Keep the background music playing at 9%.
         if (song) {
 
           if (song.paused) {
@@ -1921,7 +1927,10 @@
 
         }
 
+        // Set Ralph's voice volume to 40%.
         hiddenVoicePlayer.currentTime = 0;
+
+        hiddenVoicePlayer.volume = VOICE_VOLUME;
 
         await hiddenVoicePlayer.play();
 
@@ -1930,6 +1939,8 @@
         hiddenVoiceHasStarted = false;
 
         letterGiftButton.disabled = false;
+
+        hiddenVoicePlayer.volume = savedVoiceVolume;
 
         if (song && !song.paused) {
 
@@ -1954,7 +1965,14 @@
 
   function endHiddenVoice() {
 
-    // Restore the music volume smoothly.
+    // Restore the original voice volume.
+    if (hiddenVoicePlayer) {
+
+      hiddenVoicePlayer.volume = savedVoiceVolume;
+
+    }
+
+    // Restore the original music volume smoothly.
     if (song && !song.paused) {
 
       fadeBackgroundMusic(savedMusicVolume);
@@ -1992,6 +2010,12 @@
       if (letterGiftButton) {
 
         letterGiftButton.disabled = false;
+
+      }
+
+      if (hiddenVoicePlayer) {
+
+        hiddenVoicePlayer.volume = savedVoiceVolume;
 
       }
 

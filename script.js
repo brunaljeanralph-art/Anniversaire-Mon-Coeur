@@ -127,11 +127,9 @@
   ========================================= */
 
   const giftButton = byId('openGift');
-
   const beginButton = byId('beginButton');
 
   let giftOpened = false;
-
   let questionTimer = null;
 
   function openGift() {
@@ -188,9 +186,7 @@
   ========================================= */
 
   const calendarGrid = byId('calendarGrid');
-
   const monthLabel = byId('calendarMonthLabel');
-
   const calendarNote = byId('calendarNote');
 
   let displayedMonth = new Date(2026, 11, 1);
@@ -210,7 +206,6 @@
     if (!calendarGrid || !monthLabel) return;
 
     const year = displayedMonth.getFullYear();
-
     const month = displayedMonth.getMonth();
 
     const firstDay = new Date(
@@ -237,7 +232,6 @@
       const cell = document.createElement('div');
 
       cell.className = 'calendar-cell weekday';
-
       cell.textContent = day;
 
       cell.setAttribute('aria-hidden', 'true');
@@ -305,7 +299,6 @@
     );
 
     renderCalendar();
-
     sparkle(3);
   });
 
@@ -318,14 +311,12 @@
     );
 
     renderCalendar();
-
     sparkle(3);
   });
 
 
   byId('calendarContinue')?.addEventListener('click', () => {
     sparkle(12);
-
     showScreen('screen-song');
   });
 
@@ -411,7 +402,6 @@
     };
 
     mainPhoto.addEventListener('load', markMainPhoto);
-
     mainPhoto.addEventListener('error', markMainPhoto);
 
     if (mainPhoto.complete) {
@@ -425,11 +415,8 @@
   ========================================= */
 
   const memoryBoard = byId('memoryBoard');
-
   const galleryPrev = byId('galleryPrev');
-
   const galleryNext = byId('galleryNext');
-
   const galleryPageInfo = byId('galleryPageInfo');
 
   const totalGalleryPages = Math.ceil(
@@ -480,11 +467,8 @@
     const img = document.createElement('img');
 
     img.src = getPhotoPath(number);
-
     img.alt = `Souvenir ${number}`;
-
     img.loading = 'lazy';
-
     img.decoding = 'async';
 
     img.dataset.photoNumber = String(number);
@@ -502,7 +486,6 @@
     caption.textContent = 'Un joli souvenir ♡';
 
     figure.appendChild(img);
-
     figure.appendChild(caption);
 
     img.addEventListener('click', () => {
@@ -570,7 +553,6 @@
     GALLERY.currentPage -= 1;
 
     renderGallery();
-
     sparkle(5);
   });
 
@@ -581,7 +563,6 @@
     GALLERY.currentPage += 1;
 
     renderGallery();
-
     sparkle(5);
   });
 
@@ -609,7 +590,6 @@
   document.querySelectorAll('.reveal-photos img').forEach(
     (img, index) => {
       img.loading = 'lazy';
-
       img.decoding = 'async';
 
       img.addEventListener('error', () => {
@@ -838,11 +818,8 @@
   lightbox.className = 'memory-lightbox';
 
   lightbox.setAttribute('role', 'dialog');
-
   lightbox.setAttribute('aria-modal', 'true');
-
   lightbox.setAttribute('aria-label', 'Galerie de souvenirs');
-
   lightbox.setAttribute('aria-hidden', 'true');
 
   lightbox.innerHTML = `
@@ -887,28 +864,18 @@
 
 
   const lightboxImage = lightbox.querySelector('.ml-image');
-
   const lightboxCaption = lightbox.querySelector('.ml-caption');
-
   const lightboxCounter = lightbox.querySelector('.ml-count');
-
   const lightboxClose = lightbox.querySelector('.ml-close');
-
   const lightboxPrev = lightbox.querySelector('.ml-prev');
-
   const lightboxNext = lightbox.querySelector('.ml-next');
-
   const lightboxStage = lightbox.querySelector('.ml-stage');
 
 
   let lightboxItems = [];
-
   let lightboxIndex = 0;
-
   let previousFocus = null;
-
   let previousOverflow = '';
-
   let touchStartX = null;
 
 
@@ -918,7 +885,6 @@
     const item = lightboxItems[lightboxIndex];
 
     lightboxImage.src = item.src;
-
     lightboxImage.alt = item.alt;
 
     lightboxCaption.textContent = item.caption;
@@ -947,7 +913,6 @@
     );
 
     previousFocus = document.activeElement;
-
     previousOverflow = document.body.style.overflow;
 
     document.body.style.overflow = 'hidden';
@@ -955,7 +920,6 @@
     renderLightbox();
 
     lightbox.classList.add('is-open');
-
     lightbox.setAttribute('aria-hidden', 'false');
 
     lightboxClose.focus();
@@ -968,13 +932,11 @@
     if (!lightbox.classList.contains('is-open')) return;
 
     lightbox.classList.remove('is-open');
-
     lightbox.setAttribute('aria-hidden', 'true');
 
     document.body.style.overflow = previousOverflow;
 
     lightboxImage.src = '';
-
     lightboxItems = [];
 
     if (previousFocus && typeof previousFocus.focus === 'function') {
@@ -1038,7 +1000,6 @@
 
       if (event.shiftKey && document.activeElement === focusable[0]) {
         event.preventDefault();
-
         focusable[focusable.length - 1].focus();
 
       } else if (
@@ -1046,7 +1007,6 @@
         document.activeElement === focusable[focusable.length - 1]
       ) {
         event.preventDefault();
-
         focusable[0].focus();
       }
     }
@@ -1076,7 +1036,6 @@
   function collectGalleryItems(images) {
     return images.map((img) => {
       const figure = img.closest('figure');
-
       const caption = figure?.querySelector('figcaption');
 
       return {
@@ -1120,7 +1079,6 @@
   ========================================= */
 
   const song = byId('birthdaySong');
-
   const audioHint = byId('audioHint');
 
   if (song) {
@@ -1169,9 +1127,7 @@
   ========================================= */
 
   const canvas = byId('scratchCanvas');
-
   const scratchContinue = byId('secretContinue');
-
   const scratchInstruction = byId('scratchInstruction');
 
   const context = canvas?.getContext('2d', {
@@ -1179,18 +1135,13 @@
   });
 
   let drawing = false;
-
   let revealed = false;
-
   let heartMask = null;
-
   let lastPoint = null;
-
   let scratchCheckPending = false;
 
 
   function heartPath(ctx, width, height) {
-
     const x = width / 2;
 
     ctx.beginPath();
@@ -1238,9 +1189,7 @@
 
 
   function setupScratch() {
-
     if (!canvas || !context) {
-
       if (scratchContinue) {
         scratchContinue.disabled = false;
       }
@@ -1258,7 +1207,6 @@
     );
 
     canvas.width = Math.round(rect.width * dpr);
-
     canvas.height = Math.round(rect.height * dpr);
 
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1270,7 +1218,6 @@
       rect.height
     );
 
-
     heartPath(context, rect.width, rect.height);
 
     const gradient = context.createLinearGradient(
@@ -1281,24 +1228,18 @@
     );
 
     gradient.addColorStop(0, '#eaa4ba');
-
     gradient.addColorStop(0.5, '#c96f91');
-
     gradient.addColorStop(1, '#a94f74');
 
     context.fillStyle = gradient;
-
     context.fill();
-
 
     context.save();
 
     heartPath(context, rect.width, rect.height);
-
     context.clip();
 
     for (let i = 0; i < 55; i += 1) {
-
       context.beginPath();
 
       context.arc(
@@ -1310,19 +1251,14 @@
       );
 
       context.fillStyle = 'rgba(255,255,255,0.3)';
-
       context.fill();
     }
 
     context.restore();
 
-
     context.fillStyle = '#fff8fa';
-
     context.font = '700 15px DM Sans, sans-serif';
-
     context.textAlign = 'center';
-
     context.textBaseline = 'middle';
 
     context.fillText(
@@ -1331,11 +1267,9 @@
       rect.height * 0.52
     );
 
-
     const maskCanvas = document.createElement('canvas');
 
     maskCanvas.width = canvas.width;
-
     maskCanvas.height = canvas.height;
 
     const maskContext = maskCanvas.getContext('2d');
@@ -1343,7 +1277,6 @@
     heartMask = null;
 
     if (maskContext) {
-
       maskContext.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       heartPath(
@@ -1353,7 +1286,6 @@
       );
 
       maskContext.fillStyle = '#fff';
-
       maskContext.fill();
 
       heartMask = maskContext.getImageData(
@@ -1364,13 +1296,9 @@
       ).data;
     }
 
-
     drawing = false;
-
     revealed = false;
-
     lastPoint = null;
-
     scratchCheckPending = false;
 
     canvas.style.pointerEvents = 'auto';
@@ -1380,7 +1308,6 @@
     }
 
     if (scratchInstruction) {
-
       scratchInstruction.textContent =
         'Glisse ton doigt ou ta souris sur le cœur pour révéler le secret.';
     }
@@ -1388,7 +1315,6 @@
 
 
   function checkScratchProgress() {
-
     if (
       !canvas ||
       !context ||
@@ -1406,26 +1332,14 @@
     ).data;
 
     let cleared = 0;
-
     let total = 0;
 
-    for (
-      let y = 0;
-      y < canvas.height;
-      y += 4
-    ) {
-
-      for (
-        let x = 0;
-        x < canvas.width;
-        x += 4
-      ) {
-
+    for (let y = 0; y < canvas.height; y += 4) {
+      for (let x = 0; x < canvas.width; x += 4) {
         const index =
           (y * canvas.width + x) * 4;
 
         if (heartMask[index + 3] > 0) {
-
           total += 1;
 
           if (pixels[index + 3] < 80) {
@@ -1445,29 +1359,22 @@
 
 
   function requestScratchCheck() {
-
     if (scratchCheckPending || revealed) return;
 
     scratchCheckPending = true;
 
     window.requestAnimationFrame(() => {
-
       scratchCheckPending = false;
-
       checkScratchProgress();
-
     });
   }
 
 
   function revealSecret() {
-
     if (revealed || !canvas || !context) return;
 
     revealed = true;
-
     drawing = false;
-
     lastPoint = null;
 
     context.setTransform(1, 0, 0, 1, 0, 0);
@@ -1481,13 +1388,10 @@
 
     canvas.style.pointerEvents = 'none';
 
-
     if (scratchInstruction) {
-
       scratchInstruction.textContent =
         'Surprise dévoilée ! Une dernière petite chose t’attend. ♡';
     }
-
 
     if (scratchContinue) {
       scratchContinue.disabled = false;
@@ -1498,7 +1402,6 @@
 
 
   function eraseAt(event) {
-
     if (
       !canvas ||
       !context ||
@@ -1511,27 +1414,20 @@
     const rect = canvas.getBoundingClientRect();
 
     const point = {
-
       x: event.clientX - rect.left,
-
       y: event.clientY - rect.top
-
     };
 
     context.save();
 
     context.globalCompositeOperation = 'destination-out';
-
     context.lineWidth = 45;
-
     context.lineCap = 'round';
-
     context.lineJoin = 'round';
 
     context.beginPath();
 
     if (lastPoint) {
-
       context.moveTo(
         lastPoint.x,
         lastPoint.y
@@ -1545,7 +1441,6 @@
       context.stroke();
 
     } else {
-
       context.arc(
         point.x,
         point.y,
@@ -1566,9 +1461,7 @@
 
 
   if (canvas) {
-
     canvas.addEventListener('pointerdown', (event) => {
-
       if (revealed) return;
 
       if (
@@ -1579,33 +1472,25 @@
       }
 
       drawing = true;
-
       lastPoint = null;
 
       try {
-
         canvas.setPointerCapture(event.pointerId);
-
       } catch (_) {}
 
       eraseAt(event);
-
     });
 
 
     canvas.addEventListener('pointermove', (event) => {
-
       if (drawing) {
         eraseAt(event);
       }
-
     });
 
 
     const stopDrawing = (event) => {
-
       drawing = false;
-
       lastPoint = null;
 
       if (
@@ -1613,31 +1498,23 @@
         canvas.hasPointerCapture &&
         canvas.hasPointerCapture(event.pointerId)
       ) {
-
         try {
-
           canvas.releasePointerCapture(event.pointerId);
-
         } catch (_) {}
       }
     };
 
 
     canvas.addEventListener('pointerup', stopDrawing);
-
     canvas.addEventListener('pointercancel', stopDrawing);
-
     canvas.addEventListener('lostpointercapture', stopDrawing);
-
   }
 
 
   scratchContinue?.addEventListener('click', () => {
-
     if (!revealed) return;
 
     showScreen('screen-letter');
-
   });
 
 
@@ -1646,13 +1523,10 @@
   ========================================= */
 
   const openLetterButton = byId('openLetter');
-
   const finalLetter = byId('finalLetter');
-
   const envelopePrompt = byId('envelopePrompt');
 
   openLetterButton?.addEventListener('click', () => {
-
     if (!finalLetter || !openLetterButton) return;
 
     if (openLetterButton.classList.contains('open')) return;
@@ -1660,7 +1534,6 @@
     openLetterButton.classList.add('open');
 
     window.setTimeout(() => {
-
       finalLetter.classList.add('visible');
 
       finalLetter.setAttribute('aria-hidden', 'false');
@@ -1673,16 +1546,13 @@
       sparkle(18);
 
       window.setTimeout(() => {
-
         finalLetter.scrollIntoView({
           behavior: prefersReducedMotion ? 'auto' : 'smooth',
           block: 'start'
         });
-
       }, 250);
 
     }, 850);
-
   });
 
 
@@ -1711,7 +1581,6 @@
   ========================================= */
 
   function showLetterGift() {
-
     if (
       letterGiftWasRevealed ||
       hiddenVoiceHasStarted ||
@@ -1742,17 +1611,14 @@
     letterBottomMarker &&
     'IntersectionObserver' in window
   ) {
-
     const letterEndObserver = new IntersectionObserver(
       (entries) => {
-
         if (
           entries.some((entry) => entry.isIntersecting)
         ) {
           showLetterGift();
           letterEndObserver.disconnect();
         }
-
       },
       {
         threshold: 0.35
@@ -1770,7 +1636,6 @@
   letterGiftButton?.addEventListener(
     'click',
     async () => {
-
       if (
         !hiddenVoicePlayer ||
         hiddenVoiceHasStarted
@@ -1785,14 +1650,13 @@
       savedVoiceVolume = hiddenVoicePlayer.volume;
 
       try {
-
-        // Pause ONLY the song from "Our little melody".
-        // Keep its player and all its functions intact.
+        // Pause only the song in "Our little melody".
+        // The music player remains available.
         if (song && !song.paused) {
           song.pause();
         }
 
-        // Give the voice exclusive playback.
+        // Prepare the personal voice.
         hiddenVoicePlayer.pause();
         hiddenVoicePlayer.currentTime = 0;
         hiddenVoicePlayer.volume = VOICE_VOLUME;
@@ -1800,7 +1664,6 @@
         await hiddenVoicePlayer.play();
 
       } catch (error) {
-
         hiddenVoiceHasStarted = false;
 
         letterGiftButton.disabled = false;
@@ -1811,9 +1674,7 @@
           'Impossible de lire le message vocal.',
           error
         );
-
       }
-
     }
   );
 
@@ -1823,24 +1684,18 @@
   ========================================= */
 
   function endHiddenVoice() {
-
-    // Restore the original voice volume.
     hiddenVoicePlayer.volume = savedVoiceVolume;
 
     // The song remains paused.
-    // It does not restart automatically.
+    // It will not restart automatically.
 
-    // Hide the animated gift.
     letterGiftReveal?.classList.add('is-gone');
 
     window.setTimeout(() => {
-
       if (letterGiftReveal) {
         letterGiftReveal.hidden = true;
       }
-
     }, 750);
-
   }
 
 
@@ -1857,7 +1712,6 @@
   hiddenVoicePlayer?.addEventListener(
     'error',
     () => {
-
       hiddenVoiceHasStarted = false;
 
       if (letterGiftButton) {
@@ -1867,6 +1721,15 @@
       if (hiddenVoicePlayer) {
         hiddenVoicePlayer.volume = savedVoiceVolume;
       }
-
     }
   );
+
+
+  /* =========================================
+     17. INITIALIZATION
+  ========================================= */
+
+  // Make sure the first screen is active.
+  showScreen('screen-welcome');
+
+})();

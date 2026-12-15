@@ -114,8 +114,6 @@
   }
 
 
-  // Initial accessibility state.
-
   screens.forEach((screen) => {
     screen.setAttribute(
       'aria-hidden',
@@ -600,8 +598,6 @@
     });
   }
 
-
-  // Prepare the first gallery page.
 
   renderGallery();
 
@@ -1092,12 +1088,6 @@
   }
 
 
-  // Main gallery: all 87 memories.
-
-  // Every image opens the complete gallery,
-  // not only the nine photos on the current page.
-
-
   // Main song photo.
 
   if (mainPhoto) {
@@ -1133,7 +1123,6 @@
 
   const audioHint = byId('audioHint');
 
-  // La musique reprend automatiquement à la fin.
   if (song) {
     song.loop = true;
   }
@@ -1200,10 +1189,6 @@
   let scratchCheckPending = false;
 
 
-  /* =========================================
-     HEART SHAPE
-  ========================================= */
-
   function heartPath(ctx, width, height) {
 
     const x = width / 2;
@@ -1252,10 +1237,6 @@
   }
 
 
-  /* =========================================
-     INITIALIZE SCRATCH CARD
-  ========================================= */
-
   function setupScratch() {
 
     if (!canvas || !context) {
@@ -1290,8 +1271,6 @@
     );
 
 
-    // Heart-shaped cover.
-
     heartPath(context, rect.width, rect.height);
 
     const gradient = context.createLinearGradient(
@@ -1311,8 +1290,6 @@
 
     context.fill();
 
-
-    // Small decorative sparkles.
 
     context.save();
 
@@ -1340,8 +1317,6 @@
     context.restore();
 
 
-    // Text on the heart.
-
     context.fillStyle = '#fff8fa';
 
     context.font = '700 15px DM Sans, sans-serif';
@@ -1356,8 +1331,6 @@
       rect.height * 0.52
     );
 
-
-    // Create a mask to measure the scratched area.
 
     const maskCanvas = document.createElement('canvas');
 
@@ -1414,10 +1387,6 @@
   }
 
 
-  /* =========================================
-     CHECK SCRATCH PROGRESS
-  ========================================= */
-
   function checkScratchProgress() {
 
     if (
@@ -1440,8 +1409,6 @@
 
     let total = 0;
 
-    // Check every 4 pixels.
-
     for (
       let y = 0;
       y < canvas.height;
@@ -1457,13 +1424,9 @@
         const index =
           (y * canvas.width + x) * 4;
 
-        // Only count pixels inside the heart.
-
         if (heartMask[index + 3] > 0) {
 
           total += 1;
-
-          // Transparent pixels are scratched.
 
           if (pixels[index + 3] < 80) {
             cleared += 1;
@@ -1471,8 +1434,6 @@
         }
       }
     }
-
-    // Reveal after 30% of the heart is scratched.
 
     if (
       total > 0 &&
@@ -1499,10 +1460,6 @@
   }
 
 
-  /* =========================================
-     REVEAL SECRET
-  ========================================= */
-
   function revealSecret() {
 
     if (revealed || !canvas || !context) return;
@@ -1512,8 +1469,6 @@
     drawing = false;
 
     lastPoint = null;
-
-    // Remove the entire cover.
 
     context.setTransform(1, 0, 0, 1, 0, 0);
 
@@ -1534,8 +1489,6 @@
     }
 
 
-    // Activate the Continue button.
-
     if (scratchContinue) {
       scratchContinue.disabled = false;
     }
@@ -1543,10 +1496,6 @@
     sparkle(22);
   }
 
-
-  /* =========================================
-     ERASE THE HEART
-  ========================================= */
 
   function eraseAt(event) {
 
@@ -1616,10 +1565,6 @@
   }
 
 
-  /* =========================================
-     POINTER EVENTS
-  ========================================= */
-
   if (canvas) {
 
     canvas.addEventListener('pointerdown', (event) => {
@@ -1641,9 +1586,7 @@
 
         canvas.setPointerCapture(event.pointerId);
 
-      } catch (_) {
-        // Pointer capture may not be available.
-      }
+      } catch (_) {}
 
       eraseAt(event);
 
@@ -1675,9 +1618,7 @@
 
           canvas.releasePointerCapture(event.pointerId);
 
-        } catch (_) {
-          // Ignore unavailable pointer capture.
-        }
+        } catch (_) {}
       }
     };
 
@@ -1690,10 +1631,6 @@
 
   }
 
-
-  /* =========================================
-     CONTINUE TO FINAL LETTER
-  ========================================= */
 
   scratchContinue?.addEventListener('click', () => {
 
@@ -1749,11 +1686,15 @@
   });
 
 
-    /* =========================================
+  /* =========================================
      16. ANIMATED GIFT + PERSONAL VOICE
   ========================================= */
 
-  const VOICE_VOLUME = 90;
+  // 40% volume pour la voix de Ralph.
+  const VOICE_VOLUME = 0.40;
+
+  // La musique descend à 2% pendant la voix.
+  const MUSIC_DUCK_LEVEL = 0.02;
 
   const letterGiftReveal = byId('giftVoiceReveal');
 
@@ -1782,7 +1723,7 @@
      MUSIC VOLUME TRANSITION
   ========================================= */
 
-  function fadeBackgroundMusic(targetVolume, duration = 800) {
+  function fadeBackgroundMusic(targetVolume, duration = 1200) {
 
     if (!song) return;
 
@@ -1910,7 +1851,7 @@
 
       try {
 
-        // Keep the background music playing at 9%.
+        // Start the music if it is not already playing.
         if (song) {
 
           if (song.paused) {
@@ -1921,13 +1862,15 @@
 
           }
 
+          // Reduce background music to 2%.
           fadeBackgroundMusic(
-            Math.min(savedMusicVolume, 0.09)
+            savedMusicVolume * MUSIC_DUCK_LEVEL,
+            1200
           );
 
         }
 
-        // Set Ralph's voice volume to 99%.
+        // Play Ralph's voice at 40%.
         hiddenVoicePlayer.currentTime = 0;
 
         hiddenVoicePlayer.volume = VOICE_VOLUME;
@@ -1944,7 +1887,7 @@
 
         if (song && !song.paused) {
 
-          fadeBackgroundMusic(savedMusicVolume);
+          fadeBackgroundMusic(savedMusicVolume, 1500);
 
         }
 
@@ -1975,7 +1918,7 @@
     // Restore the original music volume smoothly.
     if (song && !song.paused) {
 
-      fadeBackgroundMusic(savedMusicVolume);
+      fadeBackgroundMusic(savedMusicVolume, 1500);
 
     }
 
@@ -2021,7 +1964,7 @@
 
       if (song && !song.paused) {
 
-        fadeBackgroundMusic(savedMusicVolume);
+        fadeBackgroundMusic(savedMusicVolume, 1500);
 
       }
 

@@ -1916,7 +1916,7 @@
           }
 
           fadeBackgroundMusic(
-            Math.min(savedMusicVolume, 0.16)
+            Math.min(savedMusicVolume, 0.09)
           );
 
         }

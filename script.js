@@ -1792,4 +1792,358 @@
   });
 
 
+  
+  /* =========================================
+     17. BIRTHDAY ANIMATION
+     BOW → ARROW → HEART → CAKE
+  ========================================= */
+
+  (function initBirthdayAnimation() {
+
+    const birthdayRoot = document.querySelector(
+      '.birthday-animation'
+    );
+
+    if (!birthdayRoot) return;
+
+    const bowString = birthdayRoot.querySelector('.bow-string');
+    const birthdayArrow = birthdayRoot.querySelector('.arrow-angle');
+    const arrowHead = birthdayRoot.querySelector('.arrow-head');
+    const flightArc = birthdayRoot.querySelector('.birthday-flight-arc');
+    const targetHeart = birthdayRoot.querySelector('.birthday-target-heart');
+    const birthdayCake = birthdayRoot.querySelector('.birthday-cake');
+    const cakeEmoji = birthdayRoot.querySelector('.cake-emoji');
+    const cakeMessage = birthdayRoot.querySelector('.cake-message');
+    const cakeSparkles = birthdayRoot.querySelectorAll('.cake-sparkle');
+
+    let birthdayAnimationStarted = false;
+
+    function prepareBirthdayCake() {
+      if (!birthdayCake) return;
+
+      birthdayCake.hidden = false;
+      birthdayCake.style.visibility = 'hidden';
+      birthdayCake.style.opacity = '0';
+      birthdayCake.style.transform = 'scale(.72)';
+
+      if (cakeMessage) {
+        cakeMessage.style.opacity = '0';
+        cakeMessage.style.visibility = 'hidden';
+      }
+    }
+
+    function getArrowDestination() {
+      const arrowElement = arrowHead || birthdayArrow;
+
+      if (!arrowElement || !targetHeart) {
+        return { x: 0, y: 0 };
+      }
+
+      const arrowRect = arrowElement.getBoundingClientRect();
+      const heartRect = targetHeart.getBoundingClientRect();
+
+      return {
+        x: (heartRect.left + heartRect.width / 2) -
+           (arrowRect.left + arrowRect.width / 2),
+
+        y: (heartRect.top + heartRect.height / 2) -
+           (arrowRect.top + arrowRect.height / 2)
+      };
+    }
+
+    function revealBirthdayCakeImmediately() {
+      birthdayCake.hidden = false;
+      birthdayCake.style.visibility = 'visible';
+      birthdayCake.style.opacity = '1';
+      birthdayCake.style.transform = 'scale(1)';
+
+      if (cakeMessage) {
+        cakeMessage.style.visibility = 'visible';
+        cakeMessage.style.opacity = '1';
+        cakeMessage.style.transform = 'none';
+      }
+
+      if (flightArc) {
+        flightArc.style.visibility = 'visible';
+        flightArc.style.opacity = '1';
+      }
+
+      birthdayRoot.classList.remove('is-animating');
+      birthdayRoot.classList.add('is-complete');
+    }
+
+    function runFallbackAnimation(destination) {
+      prepareBirthdayCake();
+
+      if (bowString?.animate) {
+        bowString.animate(
+          [
+            { translate: '0px 0px' },
+            { translate: '-9px 0px' },
+            { translate: '0px 0px' }
+          ],
+          { duration: 380, easing: 'ease-in-out' }
+        );
+      }
+
+      if (birthdayArrow?.animate) {
+        birthdayArrow.animate(
+          [
+            { translate: '0px 0px' },
+            {
+              translate: `${destination.x}px ${destination.y}px`
+            }
+          ],
+          {
+            duration: 850,
+            easing: 'cubic-bezier(.55,.05,.85,.35)',
+            fill: 'forwards'
+          }
+        );
+      }
+
+      if (flightArc?.animate) {
+        flightArc.animate(
+          [{ opacity: 0 }, { opacity: 1 }],
+          { duration: 750, fill: 'forwards' }
+        );
+      }
+
+      if (targetHeart?.animate) {
+        targetHeart.animate(
+          [
+            { transform: 'scale(1)' },
+            { transform: 'scale(1.18)' },
+            { transform: 'scale(1)' }
+          ],
+          {
+            duration: 450,
+            delay: 820,
+            easing: 'ease-out'
+          }
+        );
+      }
+
+      window.setTimeout(() => {
+        birthdayCake.hidden = false;
+        birthdayCake.style.transition =
+          'opacity .75s ease, transform .75s ease';
+
+        birthdayCake.style.visibility = 'visible';
+
+        requestAnimationFrame(() => {
+          birthdayCake.style.opacity = '1';
+          birthdayCake.style.transform = 'scale(1)';
+        });
+
+        if (cakeMessage) {
+          cakeMessage.style.transition =
+            'opacity .6s ease, transform .6s ease';
+
+          cakeMessage.style.visibility = 'visible';
+
+          requestAnimationFrame(() => {
+            cakeMessage.style.opacity = '1';
+            cakeMessage.style.transform = 'translateY(0)';
+          });
+        }
+
+        cakeSparkles.forEach((item, index) => {
+          item.style.animationDelay = `${index * 0.12}s`;
+          item.style.opacity = '1';
+        });
+
+        birthdayRoot.classList.remove('is-animating');
+        birthdayRoot.classList.add('is-complete');
+      }, 900);
+    }
+
+    function startBirthdayAnimation() {
+      if (birthdayAnimationStarted) return;
+
+      if (!birthdayArrow || !targetHeart || !birthdayCake) {
+        console.warn(
+          'Birthday animation: un élément HTML nécessaire est introuvable.'
+        );
+        return;
+      }
+
+      birthdayAnimationStarted = true;
+      birthdayRoot.classList.add('is-animating');
+
+      const destination = getArrowDestination();
+
+      if (prefersReducedMotion) {
+        revealBirthdayCakeImmediately();
+        return;
+      }
+
+      const Tween = window.TweenMax;
+      const Timeline = window.TimelineMax;
+
+      if (
+        typeof Tween === 'function' &&
+        typeof Timeline === 'function'
+      ) {
+        prepareBirthdayCake();
+
+        const timeline = new Timeline({
+          onComplete: () => {
+            birthdayRoot.classList.remove('is-animating');
+            birthdayRoot.classList.add('is-complete');
+          }
+        });
+
+        Tween.set(birthdayArrow, { autoAlpha: 1 });
+
+        Tween.set(birthdayCake, {
+          autoAlpha: 0,
+          scale: 0.72,
+          transformOrigin: '50% 50%'
+        });
+
+        if (cakeMessage) {
+          Tween.set(cakeMessage, {
+            autoAlpha: 0,
+            y: 16
+          });
+        }
+
+        if (cakeEmoji) {
+          Tween.set(cakeEmoji, {
+            scale: 0.85,
+            transformOrigin: '50% 50%'
+          });
+        }
+
+        if (cakeSparkles.length) {
+          Tween.set(cakeSparkles, {
+            autoAlpha: 0,
+            scale: 0.35,
+            transformOrigin: '50% 50%'
+          });
+        }
+
+        let arcLength = 0;
+
+        if (flightArc?.getTotalLength) {
+          try {
+            arcLength = flightArc.getTotalLength();
+
+            Tween.set(flightArc, {
+              autoAlpha: 0,
+              strokeDasharray: arcLength,
+              strokeDashoffset: arcLength
+            });
+          } catch (_) {
+            arcLength = 0;
+          }
+        }
+
+        if (bowString) {
+          timeline
+            .to(bowString, 0.18, {
+              x: -9,
+              ease: 'Power1.easeOut'
+            }, 0)
+            .to(bowString, 0.20, {
+              x: 0,
+              ease: 'Power1.easeIn'
+            }, 0.18);
+        }
+
+        if (flightArc) {
+          const arcAnimation = {
+            autoAlpha: 1,
+            ease: 'Power2.easeOut'
+          };
+
+          if (arcLength > 0) {
+            arcAnimation.strokeDashoffset = 0;
+          }
+
+          timeline.to(flightArc, 0.78, arcAnimation, 0.22);
+        }
+
+        timeline.to(birthdayArrow, 0.78, {
+          x: destination.x,
+          y: destination.y,
+          autoAlpha: 1,
+          ease: 'Power2.easeIn'
+        }, 0.26);
+
+        timeline
+          .to(targetHeart, 0.18, {
+            scale: 1.17,
+            transformOrigin: '50% 50%',
+            ease: 'Power2.easeOut'
+          }, 1.04)
+          .to(targetHeart, 0.24, {
+            scale: 1,
+            ease: 'Power2.easeInOut'
+          }, 1.22);
+
+        timeline.to(birthdayCake, 0.75, {
+          autoAlpha: 1,
+          scale: 1,
+          ease: 'Back.easeOut'
+        }, 1.25);
+
+        if (cakeEmoji) {
+          timeline.to(cakeEmoji, 0.45, {
+            scale: 1.1,
+            yoyo: true,
+            repeat: 1,
+            ease: 'Power1.easeInOut'
+          }, 1.58);
+        }
+
+        if (cakeMessage) {
+          timeline.to(cakeMessage, 0.55, {
+            autoAlpha: 1,
+            y: 0,
+            ease: 'Power2.easeOut'
+          }, 1.52);
+        }
+
+        if (cakeSparkles.length) {
+          timeline.staggerTo(
+            cakeSparkles,
+            0.45,
+            {
+              autoAlpha: 1,
+              scale: 1,
+              ease: 'Back.easeOut'
+            },
+            0.08,
+            1.55
+          );
+        }
+
+        timeline.play();
+
+      } else {
+        runFallbackAnimation(destination);
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      const birthdayObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            startBirthdayAnimation();
+            birthdayObserver.disconnect();
+          }
+        },
+        { threshold: 0.25 }
+      );
+
+      birthdayObserver.observe(birthdayRoot);
+
+    } else {
+      window.setTimeout(startBirthdayAnimation, 500);
+    }
+
+  })();
+
 })();

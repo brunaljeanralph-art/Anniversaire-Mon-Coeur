@@ -2586,3 +2586,321 @@ ACCESSIBILITY
   }
 
 }
+
+/* =========================================
+   BIRTHDAY ANIMATION
+   ARC - FLÈCHE - CŒUR - GÂTEAU
+   AJOUT SANS MODIFIER LE CSS ORIGINAL
+========================================= */
+
+.birthday-animation {
+  position: relative;
+  display: block;
+  width: min(100%, 360px);
+  min-height: 210px;
+  margin: 15px auto 2px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.birthday-stage {
+  position: relative;
+  width: 100%;
+  min-height: 210px;
+  overflow: visible;
+}
+
+.birthday-animation-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+  overflow: visible;
+}
+
+/* =========================================
+   LE CŒUR CIBLE
+========================================= */
+
+.birthday-target-heart {
+  fill: #e98eaa;
+  stroke: #bd6683;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 4px 7px rgba(173, 83, 113, .22));
+}
+
+/* =========================================
+   TRAJECTOIRE DE LA FLÈCHE
+========================================= */
+
+.birthday-flight-arc {
+  stroke: #d58aa2;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 5 7;
+  opacity: 0;
+}
+
+/* =========================================
+   BANZA / ARC
+========================================= */
+
+.birthday-bow {
+  transform-box: view-box;
+  transform-origin: 74px 174px;
+}
+
+.bow-limb {
+  fill: none;
+  stroke: #9b5870;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bow-string {
+  fill: none;
+  stroke: #c58b9e;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.bow-detail {
+  fill: none;
+  stroke: #e6a8bb;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* =========================================
+   FLÈCHE
+========================================= */
+
+.arrow-angle {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 70px 132px;
+}
+
+.arrow-shaft {
+  fill: none;
+  stroke: #795365;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.arrow-head {
+  fill: #a75876;
+  stroke: #87465f;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.arrow-feather {
+  fill: none;
+  stroke: #d58ba4;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* =========================================
+   GÂTEAU
+   Apparition contrôlée par TweenMax
+========================================= */
+
+.birthday-cake {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 130px;
+
+  opacity: 0;
+  visibility: visible;
+
+  pointer-events: none;
+
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.cake-emoji {
+  display: block;
+
+  font-size: clamp(55px, 15vw, 76px);
+  line-height: 1.2;
+
+  filter: drop-shadow(0 6px 7px rgba(126, 61, 83, .15));
+}
+
+.cake-message {
+  margin: 3px 0 0;
+
+  color: #a65373;
+
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(23px, 6vw, 31px);
+
+  text-shadow: 0 2px 8px rgba(229, 151, 176, .24);
+}
+
+.cake-sparkle {
+  position: absolute;
+
+  color: #d77d9c;
+  font-family: Georgia, serif;
+  font-size: 24px;
+
+  animation: birthdaySparkle 1.8s ease-in-out infinite;
+}
+
+.cake-sparkle-one {
+  top: 12px;
+  left: 23%;
+}
+
+.cake-sparkle-two {
+  right: 22%;
+  bottom: 16px;
+  animation-delay: .7s;
+}
+
+@keyframes birthdaySparkle {
+  0%, 100% {
+    opacity: .4;
+    transform: scale(.8) rotate(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(18deg);
+  }
+}
+
+/* =========================================
+   PETIT MESSAGE SOUS LE CADEAU
+========================================= */
+
+.gift-instruction {
+  margin: -5px auto 17px;
+
+  color: #a45b78;
+
+  font-family: 'Playfair Display', serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .35px;
+
+  text-align: center;
+
+  animation: giftInstructionPulse 2.2s ease-in-out infinite;
+}
+
+.gift-instruction span {
+  display: inline-block;
+  margin-left: 3px;
+
+  color: #d77d9c;
+  font-size: 16px;
+
+  animation: heartPulse 2s ease-in-out infinite;
+}
+
+@keyframes giftInstructionPulse {
+  0%, 100% {
+    opacity: .72;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+  .birthday-animation {
+    width: min(100%, 330px);
+    min-height: 185px;
+    margin-top: 10px;
+  }
+
+  .birthday-stage {
+    min-height: 185px;
+  }
+
+  .birthday-animation-scene {
+    max-height: 205px;
+  }
+
+  .birthday-cake {
+    min-height: 115px;
+  }
+
+  .cake-emoji {
+    font-size: 62px;
+  }
+
+  .gift-instruction {
+    margin-top: -3px;
+    font-size: 11px;
+  }
+
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 390px) {
+
+  .birthday-animation {
+    width: min(100%, 300px);
+    min-height: 170px;
+  }
+
+  .birthday-stage {
+    min-height: 170px;
+  }
+
+  .birthday-animation-scene {
+    max-height: 185px;
+  }
+
+  .cake-emoji {
+    font-size: 55px;
+  }
+
+  .cake-message {
+    font-size: 24px;
+  }
+
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cake-sparkle,
+  .gift-instruction,
+  .gift-instruction span {
+    animation: none !important;
+  }
+
+}

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -16,6 +17,9 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Bibliothèque nécessaire au code TweenMax -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/TweenMax.min.js" defer></script>
 
   <script src="script.js" defer></script>
   <script src="voice.js" defer></script>
@@ -90,6 +94,153 @@
           </p>
 
 
+          <!-- =================================
+               NOUVELLE ANIMATION ARC ET FLÈCHE
+               Le mouvement sera contrôlé par script.js
+          ================================== -->
+
+          <div
+            class="birthday-animation"
+            id="birthdayAnimation"
+            aria-hidden="true"
+          >
+
+            <div class="birthday-stage">
+
+              <svg
+                class="birthday-animation-scene"
+                viewBox="0 0 360 240"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+
+                <defs>
+
+                  <!-- Forme de la flèche -->
+
+                  <g id="arrowShape">
+
+                    <path
+                      d="M0 0 H170"
+                      class="arrow-shaft"
+                    />
+
+                    <path
+                      d="M170 0 L151 -8 L155 0 L151 8 Z"
+                      class="arrow-head"
+                    />
+
+                    <path
+                      d="M12 0 L0 -9 L5 0 L0 9 Z"
+                      class="arrow-feather"
+                    />
+
+                    <path
+                      d="M25 0 L13 -8"
+                      class="arrow-feather"
+                    />
+
+                  </g>
+
+                </defs>
+
+
+                <!-- CŒUR CIBLE -->
+
+                <path
+                  id="heartTarget"
+                  class="birthday-target-heart"
+                  d="
+                    M260 91
+                    C245 78 218 62 218 39
+                    C218 16 248 8 260 30
+                    C272 8 302 16 302 39
+                    C302 62 275 78 260 91
+                    Z
+                  "
+                />
+
+
+                <!-- TRAJECTOIRE DE LA FLÈCHE -->
+
+                <path
+                  id="arc"
+                  class="birthday-flight-arc"
+                  d="M75 157 Q160 76 248 64"
+                  fill="none"
+                />
+
+
+                <!-- ARC / BOW -->
+
+                <g id="bow" class="birthday-bow">
+
+                  <path
+                    class="bow-limb"
+                    d="
+                      M74 174
+                      C35 148 30 94 46 58
+                      C58 34 76 24 91 19
+                      C108 51 113 112 74 174
+                    "
+                  />
+
+                  <path
+                    class="bow-string"
+                    d="M74 174 L46 58"
+                  />
+
+                  <path
+                    class="bow-detail"
+                    d="M59 113 L90 104"
+                  />
+
+                </g>
+
+
+                <!-- FLÈCHE -->
+
+                <g
+                  class="arrow-angle"
+                  transform="translate(70 132) rotate(-25)"
+                >
+
+                  <use href="#arrowShape"></use>
+
+                </g>
+
+              </svg>
+
+
+              <!-- GÂTEAU : APPARAÎT APRÈS LE TIR -->
+
+              <div
+                id="cake"
+                class="birthday-cake"
+                aria-hidden="true"
+              >
+
+                <span class="cake-sparkle cake-sparkle-one">✧</span>
+
+                <span class="cake-emoji">🎂</span>
+
+                <p class="cake-message">
+                  Joyeux anniversaire, Patoo !
+                </p>
+
+                <span class="cake-sparkle cake-sparkle-two">♡</span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- =================================
+               GIFT BUTTON ORIGINAL
+               ID CONSERVÉ : openGift
+          ================================== -->
+
           <button
             class="gift-button"
             id="openGift"
@@ -106,6 +257,11 @@
             </span>
 
           </button>
+
+
+          <p class="gift-instruction">
+            Clique sur mon cadeau <span>♡</span>
+          </p>
 
 
           <button
@@ -567,103 +723,103 @@
     </section>
 
 
- <!-- =====================================
-     06. SECRET SCRATCH SCREEN
-====================================== -->
+    <!-- =====================================
+         06. SECRET SCRATCH SCREEN
+    ====================================== -->
 
-<section
-  class="screen"
-  id="screen-secret"
-  aria-labelledby="secret-title"
->
-
-  <div class="secret-page window-card">
-
-    <div class="window-bar">
-      <span class="window-dots">
-        <i></i><i></i><i></i>
-      </span>
-
-      <span>one last little secret</span>
-
-      <span class="bar-heart">♡</span>
-    </div>
-
-    <div class="secret-stickers" aria-hidden="true">
-      <span>🐻</span>
-      <span>♡</span>
-      <span>🐻</span>
-    </div>
-
-    <p class="tiny-label">
-      I HAVE ONE LAST SECRET FOR YOU...
-    </p>
-
-    <h2 id="secret-title">
-      Scratch the heart<br>
-      to find out ♡
-    </h2>
-
-    <div
-      class="scratch-area"
-      id="scratchArea"
+    <section
+      class="screen"
+      id="screen-secret"
+      aria-labelledby="secret-title"
     >
 
-      <div class="scratch-reveal">
+      <div class="secret-page window-card">
 
-        <div class="reveal-photos">
+        <div class="window-bar">
+          <span class="window-dots">
+            <i></i><i></i><i></i>
+          </span>
 
-          <img
-            src="assets/photo02.jpg"
-            alt="Un souvenir"
-            loading="eager"
-          >
+          <span>one last little secret</span>
 
-          <img
-            src="assets/photo03.jpg"
-            alt="Un autre souvenir"
-            loading="eager"
-          >
+          <span class="bar-heart">♡</span>
+        </div>
+
+        <div class="secret-stickers" aria-hidden="true">
+          <span>🐻</span>
+          <span>♡</span>
+          <span>🐻</span>
+        </div>
+
+        <p class="tiny-label">
+          I HAVE ONE LAST SECRET FOR YOU...
+        </p>
+
+        <h2 id="secret-title">
+          Scratch the heart<br>
+          to find out ♡
+        </h2>
+
+        <div
+          class="scratch-area"
+          id="scratchArea"
+        >
+
+          <div class="scratch-reveal">
+
+            <div class="reveal-photos">
+
+              <img
+                src="assets/photo02.jpg"
+                alt="Un souvenir"
+                loading="eager"
+              >
+
+              <img
+                src="assets/photo03.jpg"
+                alt="Un autre souvenir"
+                loading="eager"
+              >
+
+            </div>
+
+            <strong>
+              Tu es précieuse, Mi Amor. ♡
+            </strong>
+
+            <small>
+              Un petit mot rien que pour toi.
+            </small>
+
+          </div>
+
+          <canvas
+            id="scratchCanvas"
+            aria-label="Gratte le cœur pour découvrir le message"
+          ></canvas>
 
         </div>
 
-        <strong>
-          Tu es précieuse, Mi Amor. ♡
-        </strong>
+        <p
+          class="scratch-instruction"
+          id="scratchInstruction"
+          aria-live="polite"
+        >
+          Glisse ton doigt ou ta souris sur le cœur pour révéler le secret.
+        </p>
 
-        <small>
-          Un petit mot rien que pour toi.
-        </small>
+        <button
+          class="primary-button"
+          id="secretContinue"
+          type="button"
+          disabled
+        >
+          Continue <span>♡</span>
+        </button>
 
       </div>
 
-      <canvas
-        id="scratchCanvas"
-        aria-label="Gratte le cœur pour découvrir le message"
-      ></canvas>
-
-    </div>
-
-    <p
-      class="scratch-instruction"
-      id="scratchInstruction"
-      aria-live="polite"
-    >
-      Glisse ton doigt ou ta souris sur le cœur pour révéler le secret.
-    </p>
-
-    <button
-      class="primary-button"
-      id="secretContinue"
-      type="button"
-      disabled
-    >
-      Continue <span>♡</span>
-    </button>
-
-  </div>
-
-</section>
+    </section>
 
 
     <!-- =====================================
@@ -806,41 +962,41 @@
         </article>
 
 
-<!-- =================================
-     DISCREET GIFT + HIDDEN VOICE
-================================= -->
+        <!-- =================================
+             DISCREET GIFT + HIDDEN VOICE
+        ================================== -->
 
-<div
-  class="gift-voice-reveal"
-  id="giftVoiceReveal"
-  hidden
->
-  <button
-    class="gift-voice-button"
-    id="giftVoiceButton"
-    type="button"
-    aria-label="Ouvrir le petit cadeau"
-  >
-    <img
-      id="giftVoiceImage"
-      data-src="assets/patoo-gift-rise.gif"
-      alt=""
-      draggable="false"
-    >
-  </button>
-</div>
+        <div
+          class="gift-voice-reveal"
+          id="giftVoiceReveal"
+          hidden
+        >
+          <button
+            class="gift-voice-button"
+            id="giftVoiceButton"
+            type="button"
+            aria-label="Ouvrir le petit cadeau"
+          >
+            <img
+              id="giftVoiceImage"
+              data-src="assets/patoo-gift-rise.gif"
+              alt=""
+              draggable="false"
+            >
+          </button>
+        </div>
 
-<audio
-  id="voicePlayer"
-  preload="none"
-  aria-label="Message vocal personnel de Ralph"
-  hidden
->
-  <source
-    src="assets/voice.mp3"
-    type="audio/mpeg"
-  >
-</audio>
+        <audio
+          id="voicePlayer"
+          preload="none"
+          aria-label="Message vocal personnel de Ralph"
+          hidden
+        >
+          <source
+            src="assets/voice.mp3"
+            type="audio/mpeg"
+          >
+        </audio>
 
 
 
